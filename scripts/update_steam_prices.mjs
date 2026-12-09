@@ -73,7 +73,7 @@ for (const dlc of data.dlcs) {
   await sleep(350);
 }
 
-const nextContent = `// Atualizado automaticamente via GitHub Actions (${today})\nconst DATA = ${JSON.stringify(data)};\n`;
+const nextContent = `// Atualizado automaticamente via GitHub Actions (${today})\nconst DATA = ${JSON.stringify(data, null, 2)};\n`;
 if (nextContent !== raw) {
   fs.writeFileSync(DATA_PATH, nextContent, 'utf8');
   console.log(`data.js atualizado (${updatedCount} DLCs alteradas).`);

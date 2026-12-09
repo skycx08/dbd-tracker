@@ -22,11 +22,12 @@ const defaults = () => ({
   prestige: {},
   dlcs: {},
   wishlist: {},
+  perkWishlist: {},
   cart: [], // [{ kind: 'char'|'dlc', id: string, currency: 'AC'|'IS'|'BRL' }]
   builds: [], // [{ id, name, role, charId, perks: [en1..en4], note, createdAt }]
   settings: {
-    ac: DATA.settings?.ac ?? 1195,
-    is_: DATA.settings?.is_ ?? 6118,
+    ac: DATA.settings?.ac ?? 0,
+    is_: DATA.settings?.is_ ?? 0,
     discAC: DATA.settings?.discAC ?? 0,
     discIS: DATA.settings?.discIS ?? 0.5,
     lang: DATA.settings?.lang ?? 'pt',
@@ -69,6 +70,7 @@ function normalizeState(parsed) {
     prestige: (parsed && typeof parsed.prestige === 'object' && !Array.isArray(parsed.prestige) && parsed.prestige) || {},
     dlcs: (parsed && typeof parsed.dlcs === 'object' && !Array.isArray(parsed.dlcs) && parsed.dlcs) || {},
     wishlist: (parsed && typeof parsed.wishlist === 'object' && !Array.isArray(parsed.wishlist) && parsed.wishlist) || {},
+    perkWishlist: (parsed && typeof parsed.perkWishlist === 'object' && !Array.isArray(parsed.perkWishlist) && parsed.perkWishlist) || {},
     cart: Array.isArray(parsed && parsed.cart) ? parsed.cart : [],
     builds: Array.isArray(parsed && parsed.builds) ? parsed.builds : [],
     settings: mergedSettings,
@@ -752,6 +754,16 @@ function renderActiveShrinePanel() {
   const endTxt = shrineData.end
     ? new Date(shrineData.end * 1000).toLocaleDateString('pt-BR')
     : '';
+  const pw = state.perkWishlist || {};
+  const wishedMatches = shrineData.perks
+    .map((sp) => ({ sp, match: findPerkByNameOrId(sp) }))
+    .filter(({ sp, match }) => {
+      const key = match ? match.enName : (sp.name || sp.id);
+      return !!pw[key] && !(match && match.owned);
+    });
+  const wishedBanner = wishedMatches.length
+    ? `<div class="shrine-wish-alert">★ <b>Alerta do Santuário:</b> ${wishedMatches.map(({ sp, match }) => esc(match ? (S().lang === 'pt' ? match.ptName : match.enName) : (sp.name || sp.id))).join(', ')} está disponível esta semana!</div>`
+    : '';
 
   return `
     <div class="panel">
@@ -759,6 +771,7 @@ function renderActiveShrinePanel() {
         <h2 style="margin:0">Santuário da Semana</h2>
         ${endTxt ? `<span class="muted-txt" style="font-size:12px">Até ${esc(endTxt)}</span>` : ''}
       </div>
+      ${wishedBanner}
       <div class="table-wrap">
         <table>
           <thead>
@@ -777,9 +790,10 @@ function renderActiveShrinePanel() {
                 const label = match ? (S().lang === 'pt' ? match.ptName : match.enName) : (sp.name || sp.id);
                 const wikiTarget = match ? match.enName : (sp.name || sp.id);
                 const has = match ? match.owned : false;
+                const wished = !!(state.perkWishlist && state.perkWishlist[wikiTarget]);
                 return `
-                  <tr>
-                    <td><b>${esc(label)}</b> <a class="wiki-link" style="margin-left:4px" href="${wikiUrl(wikiTarget)}" target="_blank" rel="noopener noreferrer">↗</a></td>
+                  <tr class="${wished && !has ? 'wish-row' : ''}">
+                    <td>${wished ? '<span class="gold-txt" title="Perk desejada">★</span> ' : ''}<b>${esc(label)}</b>${wished ? ' <span class="chip wish">Desejada</span>' : ''} <a class="wiki-link" style="margin-left:4px" href="${wikiUrl(wikiTarget)}" target="_blank" rel="noopener noreferrer">↗</a></td>
                     <td>${match ? `${esc(charName(match.char))} <span class="chip">${esc(match.role)}</span>` : '<span class="muted-txt">Geral / não mapeada</span>'}</td>
                     <td class="num iri-txt">${fmtN(sp.shards || 2000)} IS</td>
                     <td>${match ? (has ? '<span class="good-txt">Desbloqueada</span>' : '<span class="bad-txt">Faltando</span>') : '—'}</td>
@@ -810,6 +824,7 @@ function renderPerksView() {
     if (perkFilters.role !== 'all' && p.role !== perkFilters.role) return false;
     if (perkFilters.owned === 'owned' && !p.owned) return false;
     if (perkFilters.owned === 'missing' && p.owned) return false;
+    if (perkFilters.owned === 'wish' && !(state.perkWishlist && state.perkWishlist[p.enName])) return false;
     if (!q) return true;
     const hay = `${p.enName} ${p.ptName} ${p.char.name} ${p.char.namePt || ''} ${p.cid}`.toLowerCase();
     return hay.includes(q);
@@ -843,6 +858,7 @@ function renderPerksView() {
           <option value="all" ${perkFilters.owned === 'all' ? 'selected' : ''}>Todas</option>
           <option value="missing" ${perkFilters.owned === 'missing' ? 'selected' : ''}>Faltando</option>
           <option value="owned" ${perkFilters.owned === 'owned' ? 'selected' : ''}>Desbloqueadas</option>
+          <option value="wish" ${perkFilters.owned === 'wish' ? 'selected' : ''}>★ Desejadas</option>
         </select>
         <select class="filter-input" id="perk-sort">
           <option value="name" ${perkFilters.sort === 'name' ? 'selected' : ''}>Ordem alfabética</option>
@@ -853,6 +869,7 @@ function renderPerksView() {
         <table>
           <thead>
             <tr>
+              <th>★</th>
               <th>Obtida</th>
               <th>Perk</th>
               <th>Personagem</th>
@@ -865,8 +882,10 @@ function renderPerksView() {
               list
                 .map((p) => {
                   const display = S().lang === 'pt' ? p.ptName : p.enName;
+                  const wished = !!(state.perkWishlist && state.perkWishlist[p.enName]);
                   return `
-                    <tr class="${p.owned ? 'owned-row' : ''}">
+                    <tr class="${p.owned ? 'owned-row' : wished ? 'wish-row' : ''}">
+                      <td>${p.isGeneral ? '—' : `<button class="star-btn ${wished ? 'on' : ''}" data-wish-perk="${esc(p.enName)}" type="button" title="Marcar perk como desejada para o Santuário">${wished ? '★' : '☆'}</button>`}</td>
                       <td>${p.isGeneral ? '<span class="chip" title="Perk padrão do jogo base">Padrão</span>' : `<input type="checkbox" data-toggle-perk-chk="${esc(p.cid)}:${p.idx}" ${p.owned ? 'checked' : ''}>`}</td>
                       <td><b>${esc(display)}</b>${S().lang === 'pt' && p.enName !== p.ptName ? `<div class="muted-txt" style="font-size:11px">${esc(p.enName)}</div>` : ''}</td>
                       <td>${esc(charName(p.char))}</td>
@@ -875,7 +894,7 @@ function renderPerksView() {
                     </tr>
                   `;
                 })
-                .join('') || '<tr><td colspan="5" class="muted-txt">Nenhuma perk encontrada.</td></tr>'
+                .join('') || '<tr><td colspan="6" class="muted-txt">Nenhuma perk encontrada.</td></tr>'
             }
           </tbody>
         </table>
@@ -2038,6 +2057,16 @@ document.addEventListener('click', (e) => {
     saveState();
     render();
     showToast('Build removida.');
+    return;
+  }
+
+  const wishPerk = e.target.closest('[data-wish-perk]');
+  if (wishPerk) {
+    const pName = wishPerk.dataset.wishPerk;
+    if (!state.perkWishlist) state.perkWishlist = {};
+    state.perkWishlist[pName] = !state.perkWishlist[pName];
+    saveState();
+    render();
     return;
   }
 

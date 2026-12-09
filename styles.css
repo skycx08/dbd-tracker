@@ -810,3 +810,15 @@ footer span { color: var(--accent2); padding: 0 5px; }
   border-color: #6b542b;
   background: rgba(215, 173, 104, 0.12);
 }
+.shrine-wish-alert {
+  background: rgba(215, 173, 104, 0.12);
+  border: 1px solid var(--gold);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+tr.wish-row td {
+  background: rgba(215, 173, 104, 0.08);
+}
