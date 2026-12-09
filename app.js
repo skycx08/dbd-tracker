@@ -23,6 +23,7 @@ const defaults = () => ({
   dlcs: {},
   wishlist: {},
   cart: [], // [{ kind: 'char'|'dlc', id: string, currency: 'AC'|'IS'|'BRL' }]
+  builds: [], // [{ id, name, role, charId, perks: [en1..en4], note, createdAt }]
   settings: {
     ac: DATA.settings?.ac ?? 1195,
     is_: DATA.settings?.is_ ?? 6118,
@@ -69,6 +70,7 @@ function normalizeState(parsed) {
     dlcs: (parsed && typeof parsed.dlcs === 'object' && !Array.isArray(parsed.dlcs) && parsed.dlcs) || {},
     wishlist: (parsed && typeof parsed.wishlist === 'object' && !Array.isArray(parsed.wishlist) && parsed.wishlist) || {},
     cart: Array.isArray(parsed && parsed.cart) ? parsed.cart : [],
+    builds: Array.isArray(parsed && parsed.builds) ? parsed.builds : [],
     settings: mergedSettings,
   };
 }
@@ -89,6 +91,8 @@ let charFilters = { q: '', owned: 'all', lic: 'all', prestige: 'all', sort: 'nam
 let dlcFilters = { q: '', type: 'all', owned: 'all', deal: 'all' };
 let priceFilters = { q: '', type: 'all', status: 'all', scope: 'all', wishOnly: false };
 let perkFilters = { q: '', role: 'all', owned: 'all', sort: 'char' };
+let buildDraft = { role: 'Survivor', onlyOwned: true, name: '', charId: '', note: '', perks: ['', '', '', ''] };
+let buildListFilter = { q: '', role: 'all' };
 let shrineData = { updatedAt: '', start: null, end: null, perks: [] };
 
 function saveState() {
@@ -572,10 +576,12 @@ function characterCardHTML(c) {
       </div>
       <div class="character-footer">
         ${chips}
-        <label class="prestige-line">
-          Prestígio
-          <input type="number" min="0" max="100" data-act="prestige" value="${state.prestige[c.id] || 0}">
-        </label>
+        <div class="prestige-line">
+          <span>Prestígio</span>
+          <button class="step-btn" data-prestige-step="-1" data-cid="${esc(c.id)}" type="button" title="Diminuir prestígio">−1</button>
+          <input type="number" min="0" max="100" data-act="prestige" value="${state.prestige[c.id] || 0}" aria-label="Nível de prestígio">
+          <button class="step-btn" data-prestige-step="1" data-cid="${esc(c.id)}" type="button" title="Aumentar prestígio">+1</button>
+        </div>
       </div>
     </article>
   `;
@@ -873,6 +879,164 @@ function renderPerksView() {
             }
           </tbody>
         </table>
+      </div>
+    </div>
+  `;
+}
+
+
+/* ---------- Builds (Randomizador & Salvas) ---------- */
+function randomizeBuildDraft() {
+  const pool = getAllPerks().filter(
+    (p) => p.role === buildDraft.role && (!buildDraft.onlyOwned || p.owned)
+  );
+  if (pool.length < 4) {
+    showToast(`Apenas ${pool.length} perk(s) disponíveis com esse filtro (precisa de 4).`);
+    return;
+  }
+  const arr = [...pool];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  buildDraft.perks = arr.slice(0, 4).map((p) => p.enName);
+}
+
+function renderBuildsView() {
+  const rolePerks = getAllPerks()
+    .filter((p) => p.role === buildDraft.role)
+    .sort((a, b) => {
+      const na = S().lang === 'pt' ? a.ptName : a.enName;
+      const nb = S().lang === 'pt' ? b.ptName : b.enName;
+      return na.localeCompare(nb, 'pt');
+    });
+  const perkMap = Object.fromEntries(rolePerks.map((p) => [p.enName, p]));
+  const allPerkMap = Object.fromEntries(getAllPerks().map((p) => [p.enName, p]));
+  const roleChars = getChars()
+    .filter((c) => c.type === buildDraft.role)
+    .sort((a, b) => charName(a).localeCompare(charName(b), 'pt'));
+
+  const poolCount = rolePerks.filter((p) => !buildDraft.onlyOwned || p.owned).length;
+
+  const slotHTML = [0, 1, 2, 3].map((i) => {
+    const cur = buildDraft.perks[i] || '';
+    const pObj = perkMap[cur];
+    const opts = rolePerks
+      .filter((p) => !buildDraft.onlyOwned || p.owned || p.enName === cur)
+      .map((p) => {
+        const lbl = S().lang === 'pt' && p.ptName !== p.enName ? `${p.ptName} (${p.enName})` : p.enName;
+        return `<option value="${esc(p.enName)}" ${p.enName === cur ? 'selected' : ''}>${esc(lbl)} — ${esc(charName(p.char))}</option>`;
+      })
+      .join('');
+    return `
+      <div class="build-slot">
+        <div class="build-slot-head">
+          <span>Perk ${i + 1}</span>
+          ${pObj ? `<a class="wiki-link" href="${wikiUrl(pObj.enName)}" target="_blank" rel="noopener noreferrer">Wiki ↗</a>` : ''}
+        </div>
+        <select class="filter-input" data-build-slot="${i}" style="width:100%">
+          <option value="">— Selecione uma perk —</option>
+          ${opts}
+        </select>
+        ${pObj ? `<div class="muted-txt" style="font-size:11px">${esc(charName(pObj.char))} ${pObj.owned ? '· <span class="good-txt">Desbloqueada</span>' : '· <span class="bad-txt">Faltando</span>'}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  const bq = buildListFilter.q.trim().toLowerCase();
+  const savedList = (state.builds || []).filter((b) => {
+    if (buildListFilter.role !== 'all' && b.role !== buildListFilter.role) return false;
+    if (!bq) return true;
+    const cObj = b.charId ? getById()[b.charId] : null;
+    const pNames = (b.perks || []).map((en) => {
+      const mp = allPerkMap[en];
+      return mp ? `${mp.enName} ${mp.ptName}` : en;
+    }).join(' ');
+    const hay = `${b.name || ''} ${b.note || ''} ${cObj ? charName(cObj) : ''} ${pNames}`.toLowerCase();
+    return hay.includes(bq);
+  });
+
+  return `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <h2 style="margin:0">Montar ou Randomizar Build</h2>
+        <span class="muted-txt" style="font-size:13px">${poolCount} perks disponíveis no sorteio</span>
+      </div>
+      <div class="toolbar">
+        <select class="filter-input" id="build-role">
+          <option value="Survivor" ${buildDraft.role === 'Survivor' ? 'selected' : ''}>Survivor</option>
+          <option value="Killer" ${buildDraft.role === 'Killer' ? 'selected' : ''}>Killer</option>
+        </select>
+        <label class="owned-toggle" style="margin:0">
+          <input type="checkbox" id="build-only-owned" ${buildDraft.onlyOwned ? 'checked' : ''}>
+          Só perks desbloqueadas
+        </label>
+        <button class="primary-button" id="build-random-btn" type="button">Randomizar 4 perks</button>
+        <button class="ghost-button" id="build-clear-btn" type="button">Limpar</button>
+      </div>
+
+      <div class="build-slots">${slotHTML}</div>
+
+      <div class="toolbar" style="margin-top:10px;margin-bottom:0">
+        <input class="filter-input" id="build-name" type="text" placeholder="Nome da build (ex.: Solo Q, Anti-Gen)…" value="${esc(buildDraft.name)}" style="min-width:220px">
+        <select class="filter-input" id="build-char">
+          <option value="">Personagem (opcional)</option>
+          ${roleChars.map((c) => `<option value="${esc(c.id)}" ${buildDraft.charId === c.id ? 'selected' : ''}>${esc(charName(c))}</option>`).join('')}
+        </select>
+        <input class="filter-input" id="build-note" type="text" placeholder="Nota / itens / add-ons (opcional)…" value="${esc(buildDraft.note)}" style="min-width:200px">
+        <button class="primary-button" id="build-save-btn" type="button">Salvar build</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <h2 style="margin:0">Builds Salvas (${(state.builds || []).length})</h2>
+        <span class="muted-txt" style="font-size:13px">${savedList.length} exibidas</span>
+      </div>
+      <div class="toolbar">
+        <input class="filter-input" id="build-list-q" type="search" placeholder="Buscar build, perk ou personagem…" value="${esc(buildListFilter.q)}">
+        <select class="filter-input" id="build-list-role">
+          <option value="all" ${buildListFilter.role === 'all' ? 'selected' : ''}>Survivors e Killers</option>
+          <option value="Survivor" ${buildListFilter.role === 'Survivor' ? 'selected' : ''}>Só Survivor</option>
+          <option value="Killer" ${buildListFilter.role === 'Killer' ? 'selected' : ''}>Só Killer</option>
+        </select>
+      </div>
+      <div class="builds-grid">
+        ${
+          savedList.map((b) => {
+            const cObj = b.charId ? getById()[b.charId] : null;
+            return `
+              <article class="build-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                  <div>
+                    <div style="font-weight:700;font-size:15px">${esc(b.name || 'Build sem nome')}</div>
+                    <div class="muted-txt" style="font-size:12px;margin-top:2px">
+                      <span class="chip">${esc(b.role)}</span>
+                      ${cObj ? `<span style="margin-left:6px">${esc(charName(cObj))}</span>` : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button class="ghost-button small-btn" data-build-load="${esc(b.id)}" type="button">Carregar</button>
+                    <button class="ghost-button small-btn danger-btn" data-build-del="${esc(b.id)}" type="button">Excluir</button>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  ${(b.perks || []).map((en) => {
+                    const mp = allPerkMap[en];
+                    const lbl = mp ? (S().lang === 'pt' ? mp.ptName : mp.enName) : en;
+                    return `
+                      <div class="build-perk-pill">
+                        <span>${esc(lbl)}${mp && !mp.owned ? ' <span class="bad-txt" style="font-size:11px">(faltando)</span>' : ''}</span>
+                        <a class="wiki-link" href="${wikiUrl(en)}" target="_blank" rel="noopener noreferrer">↗</a>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                ${b.note ? `<div class="muted-txt" style="font-size:12px">${esc(b.note)}</div>` : ''}
+              </article>
+            `;
+          }).join('') || '<p class="muted-txt">Nenhuma build salva ainda. Monte ou randomize uma acima e clique em <b>Salvar build</b>.</p>'
+        }
       </div>
     </div>
   `;
@@ -1607,6 +1771,7 @@ const PAGE_TITLES = {
   survivors: 'Survivors',
   killers: 'Killers',
   perks: 'Perks & Santuário',
+  builds: 'Builds & Randomizador',
   precos: 'Calculadora AC / IS',
   compras: 'Simulador de Compras',
   dlcs: 'Catálogo de DLCs',
@@ -1629,6 +1794,7 @@ function render() {
     else if (currentPage === 'survivors') app.innerHTML = renderCharactersView('Survivor');
     else if (currentPage === 'killers') app.innerHTML = renderCharactersView('Killer');
     else if (currentPage === 'perks') app.innerHTML = renderPerksView();
+    else if (currentPage === 'builds') app.innerHTML = renderBuildsView();
     else if (currentPage === 'precos') app.innerHTML = renderPricesView();
     else if (currentPage === 'compras') app.innerHTML = renderCartView();
     else if (currentPage === 'dlcs') app.innerHTML = renderDLCsView();
@@ -1781,6 +1947,85 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const pStep = e.target.closest('[data-prestige-step]');
+  if (pStep) {
+    const cid = pStep.dataset.cid;
+    const delta = Number(pStep.dataset.prestigeStep) || 0;
+    const cur = Number(state.prestige[cid]) || 0;
+    const val = Math.max(0, Math.min(100, cur + delta));
+    state.prestige[cid] = val;
+    if (val >= 1) {
+      state.owned[cid] = true;
+      if (!Array.isArray(state.perks[cid])) state.perks[cid] = [false, false, false];
+      state.perks[cid] = [true, true, true];
+    }
+    saveState();
+    render();
+    return;
+  }
+
+  if (e.target.id === 'build-random-btn') {
+    randomizeBuildDraft();
+    render();
+    return;
+  }
+
+  if (e.target.id === 'build-clear-btn') {
+    buildDraft.name = '';
+    buildDraft.charId = '';
+    buildDraft.note = '';
+    buildDraft.perks = ['', '', '', ''];
+    render();
+    return;
+  }
+
+  if (e.target.id === 'build-save-btn') {
+    const chosen = buildDraft.perks.filter(Boolean);
+    if (!chosen.length) {
+      showToast('Escolha ou randomize pelo menos 1 perk antes de salvar.');
+      return;
+    }
+    const id = 'B' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    if (!Array.isArray(state.builds)) state.builds = [];
+    state.builds.unshift({
+      id,
+      name: buildDraft.name.trim() || `Build ${buildDraft.role} #${state.builds.length + 1}`,
+      role: buildDraft.role,
+      charId: buildDraft.charId || '',
+      perks: [...chosen],
+      note: buildDraft.note.trim(),
+      createdAt: new Date().toISOString(),
+    });
+    saveState();
+    render();
+    showToast('Build salva!');
+    return;
+  }
+
+  const loadBid = e.target.dataset.buildLoad;
+  if (loadBid) {
+    const b = (state.builds || []).find((x) => x.id === loadBid);
+    if (b) {
+      buildDraft.role = b.role || 'Survivor';
+      buildDraft.name = b.name || '';
+      buildDraft.charId = b.charId || '';
+      buildDraft.note = b.note || '';
+      buildDraft.perks = [b.perks?.[0] || '', b.perks?.[1] || '', b.perks?.[2] || '', b.perks?.[3] || ''];
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+
+  const delBid = e.target.dataset.buildDel;
+  if (delBid) {
+    state.builds = (state.builds || []).filter((x) => x.id !== delBid);
+    saveState();
+    render();
+    showToast('Build removida.');
+    return;
+  }
+
   const delIdx = e.target.dataset.cartDel;
   if (delIdx != null) {
     state.cart.splice(Number(delIdx), 1);
@@ -1901,6 +2146,18 @@ document.addEventListener('input', (e) => {
     }
     return;
   }
+  if (id === 'build-name') { buildDraft.name = e.target.value; return; }
+  if (id === 'build-note') { buildDraft.note = e.target.value; return; }
+  if (id === 'build-list-q') {
+    buildListFilter.q = e.target.value;
+    render();
+    const inp = $('#build-list-q');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+    }
+    return;
+  }
   if (id === 'cfg-ac') { S().ac = Math.max(0, Number(e.target.value) || 0); saveState(); }
   if (id === 'cfg-is') { S().is_ = Math.max(0, Number(e.target.value) || 0); saveState(); }
   if (id === 'cfg-dac') { S().discAC = Math.max(0, Math.min(100, Number(e.target.value) || 0)) / 100; saveState(); }
@@ -1914,6 +2171,21 @@ document.addEventListener('change', (e) => {
   if (t.id === 'char-prestige') { charFilters.prestige = t.value; render(); return; }
   if (t.id === 'char-sort') { charFilters.sort = t.value; render(); return; }
   if (t.id === 'price-wish') { priceFilters.wishOnly = t.checked; render(); return; }
+  if (t.id === 'build-role') {
+    buildDraft.role = t.value;
+    buildDraft.charId = '';
+    buildDraft.perks = ['', '', '', ''];
+    render();
+    return;
+  }
+  if (t.id === 'build-only-owned') { buildDraft.onlyOwned = t.checked; render(); return; }
+  if (t.id === 'build-char') { buildDraft.charId = t.value; return; }
+  if (t.id === 'build-list-role') { buildListFilter.role = t.value; render(); return; }
+  if (t.dataset.buildSlot != null) {
+    buildDraft.perks[Number(t.dataset.buildSlot)] = t.value;
+    render();
+    return;
+  }
   if (t.id === 'perk-role') { perkFilters.role = t.value; render(); return; }
   if (t.id === 'perk-owned') { perkFilters.owned = t.value; render(); return; }
   if (t.id === 'perk-sort') { perkFilters.sort = t.value; render(); return; }
