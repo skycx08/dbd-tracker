@@ -1958,6 +1958,7 @@ document.addEventListener('change', (e) => {
     const val = Math.max(0, Math.min(100, Number(t.value) || 0));
     state.prestige[cid] = val;
     if (val >= 1) {
+      state.owned[cid] = true;
       state.perks[cid] = [true, true, true];
     }
   }
