@@ -1,6 +1,27 @@
 {
-  "updatedAt": "",
-  "start": null,
-  "end": null,
-  "perks": []
+  "updatedAt": "2026-12-09T01:56:24.670Z",
+  "start": 1796742000,
+  "end": 1797346799,
+  "perks": [
+    {
+      "id": "Agitation",
+      "name": "Agitation",
+      "shards": 2000
+    },
+    {
+      "id": "K33P02",
+      "name": "Rapid Brutality",
+      "shards": 2000
+    },
+    {
+      "id": "S41P02",
+      "name": "Strength in Shadows",
+      "shards": 2000
+    },
+    {
+      "id": "S44P03",
+      "name": "Moment of Glory",
+      "shards": 2000
+    }
+  ]
 }
