@@ -39,3 +39,9 @@ jobs:
               title: `Novas DLCs detectadas na Steam (${report.missingCount})`,
               body: `O verificador semanal encontrou AppIDs de Dead by Daylight na Steam que ainda não estão no \`data.js\`:\n\n${links}\n\nUse o \`dbd-admin-editor.html\` localmente para adicionar e atualizar o \`data.js\`.`
             });
+
+      - name: Notificar novas DLCs no Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_USER_ID: ${{ secrets.DISCORD_USER_ID }}
+        run: node scripts/notify_discord.mjs dlcs

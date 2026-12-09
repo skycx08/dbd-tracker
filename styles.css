@@ -822,3 +822,15 @@ footer span { color: var(--accent2); padding: 0 5px; }
 tr.wish-row td {
   background: rgba(215, 173, 104, 0.08);
 }
+.code-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .04em;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: var(--gold);
+  display: inline-block;
+}

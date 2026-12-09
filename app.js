@@ -23,11 +23,12 @@ const defaults = () => ({
   dlcs: {},
   wishlist: {},
   perkWishlist: {},
+  redeemedCodes: {},
   cart: [], // [{ kind: 'char'|'dlc', id: string, currency: 'AC'|'IS'|'BRL' }]
   builds: [], // [{ id, name, role, charId, perks: [en1..en4], note, createdAt }]
   settings: {
-    ac: DATA.settings?.ac ?? 0,
-    is_: DATA.settings?.is_ ?? 0,
+    ac: DATA.settings?.ac ?? 1195,
+    is_: DATA.settings?.is_ ?? 6118,
     discAC: DATA.settings?.discAC ?? 0,
     discIS: DATA.settings?.discIS ?? 0.5,
     lang: DATA.settings?.lang ?? 'pt',
@@ -71,6 +72,7 @@ function normalizeState(parsed) {
     dlcs: (parsed && typeof parsed.dlcs === 'object' && !Array.isArray(parsed.dlcs) && parsed.dlcs) || {},
     wishlist: (parsed && typeof parsed.wishlist === 'object' && !Array.isArray(parsed.wishlist) && parsed.wishlist) || {},
     perkWishlist: (parsed && typeof parsed.perkWishlist === 'object' && !Array.isArray(parsed.perkWishlist) && parsed.perkWishlist) || {},
+    redeemedCodes: (parsed && typeof parsed.redeemedCodes === 'object' && !Array.isArray(parsed.redeemedCodes) && parsed.redeemedCodes) || {},
     cart: Array.isArray(parsed && parsed.cart) ? parsed.cart : [],
     builds: Array.isArray(parsed && parsed.builds) ? parsed.builds : [],
     settings: mergedSettings,
@@ -96,6 +98,8 @@ let perkFilters = { q: '', role: 'all', owned: 'all', sort: 'char' };
 let buildDraft = { role: 'Survivor', onlyOwned: true, name: '', charId: '', note: '', perks: ['', '', '', ''] };
 let buildListFilter = { q: '', role: 'all' };
 let shrineData = { updatedAt: '', start: null, end: null, perks: [] };
+let codeFilters = { q: '', cat: 'all', status: 'all', showExpired: false };
+let codesData = {"updatedAt": "2026-12-09", "codes": [{"code": "HARTSHORNE", "reward": "Amuleto Bunny Ride", "category": "Cosmético", "expires": "2027-01-01"}, {"code": "DBDDY", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHS", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHH", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "ROADTRIP", "reward": "Torso Dark Bomber (Shane Wiigwaas)", "category": "Cosmético", "expires": "2027-10-01"}, {"code": "IFLOOKSCOULDCHILL", "reward": "Cosméticos Olhos Gelados (Killers originais)", "category": "Cosmético", "expires": null}, {"code": "REDDIT1MIL", "reward": "Insígnia Corvo 8-bit", "category": "Cosmético", "expires": null}, {"code": "WARRIORPUPPERS", "reward": "Amuleto Warrior Puppers", "category": "Cosmético", "expires": null}, {"code": "LETSROLL", "reward": "Amuleto Miniatura de Dwight", "category": "Cosmético", "expires": null}, {"code": "PRIDE", "reward": "Amuleto Bandeira Arco-Íris", "category": "Orgulho", "expires": null}, {"code": "PRIDE2022", "reward": "Amuleto Bandeira do Orgulho 2022", "category": "Orgulho", "expires": null}, {"code": "CAWCAW", "reward": "Amuleto Penas do Orgulho", "category": "Orgulho", "expires": null}, {"code": "KINDRD", "reward": "Amuleto Olhar do Orgulho", "category": "Orgulho", "expires": null}, {"code": "BDGPRIDE", "reward": "Insígnia Jogador Orgulhoso", "category": "Orgulho", "expires": null}, {"code": "BDGPRG", "reward": "Insígnia Orgulho do Progresso", "category": "Orgulho", "expires": null}, {"code": "BDGL", "reward": "Insígnia Orgulho WLW", "category": "Orgulho", "expires": null}, {"code": "BDGM", "reward": "Insígnia Orgulho MLM", "category": "Orgulho", "expires": null}, {"code": "BDGB", "reward": "Insígnia Orgulho Bissexual", "category": "Orgulho", "expires": null}, {"code": "BDGP", "reward": "Insígnia Orgulho Pansexual", "category": "Orgulho", "expires": null}, {"code": "BDGT", "reward": "Insígnia Orgulho Trans", "category": "Orgulho", "expires": null}, {"code": "BDGGQ", "reward": "Insígnia Orgulho Genderqueer", "category": "Orgulho", "expires": null}, {"code": "BDGGF", "reward": "Insígnia Orgulho Genderfluid", "category": "Orgulho", "expires": null}, {"code": "BDGNB", "reward": "Insígnia Orgulho Não-Binário", "category": "Orgulho", "expires": null}, {"code": "BDGIS", "reward": "Insígnia Orgulho Intersex", "category": "Orgulho", "expires": null}, {"code": "BDGAG", "reward": "Insígnia Orgulho Agênero", "category": "Orgulho", "expires": null}, {"code": "BDG2S", "reward": "Insígnia Orgulho Dois Espíritos", "category": "Orgulho", "expires": null}, {"code": "BDGPA", "reward": "Insígnia Orgulho Poliamoroso", "category": "Orgulho", "expires": null}, {"code": "BDGAS", "reward": "Insígnia Orgulho Assexual", "category": "Orgulho", "expires": null}, {"code": "BDGAR", "reward": "Insígnia Orgulho Aromântico", "category": "Orgulho", "expires": null}, {"code": "BDGDM", "reward": "Insígnia Orgulho Demissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGL", "reward": "Amuleto Bandeira Lésbica", "category": "Orgulho", "expires": null}, {"code": "MFLAG", "reward": "Amuleto Bandeira MLM", "category": "Orgulho", "expires": null}, {"code": "FLAGB", "reward": "Amuleto Bandeira Bissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGP", "reward": "Amuleto Bandeira Pansexual", "category": "Orgulho", "expires": null}, {"code": "FLAGT", "reward": "Amuleto Bandeira Transgênero", "category": "Orgulho", "expires": null}, {"code": "ISFLAG", "reward": "Amuleto Bandeira Intersex", "category": "Orgulho", "expires": null}, {"code": "AFLAGG", "reward": "Amuleto Bandeira Agênero", "category": "Orgulho", "expires": null}, {"code": "GFLAGF", "reward": "Amuleto Bandeira Genderfluid", "category": "Orgulho", "expires": null}, {"code": "NBFLAG", "reward": "Amuleto Bandeira Não-Binária", "category": "Orgulho", "expires": null}, {"code": "GFLAGQ", "reward": "Amuleto Bandeira Genderqueer", "category": "Orgulho", "expires": null}, {"code": "AFLAGS", "reward": "Amuleto Bandeira Assexual", "category": "Orgulho", "expires": null}, {"code": "POLYFLAG", "reward": "Amuleto Bandeira Poliamorosa", "category": "Orgulho", "expires": null}, {"code": "DEMISFLAG", "reward": "Amuleto Bandeira Demissexual", "category": "Orgulho", "expires": null}, {"code": "AROMFLAG", "reward": "Amuleto Bandeira Aromântica", "category": "Orgulho", "expires": null}, {"code": "TWOSFLAG", "reward": "Amuleto Bandeira Dois Espíritos", "category": "Orgulho", "expires": null}]};
 
 function saveState() {
   try {
@@ -724,6 +728,21 @@ function findPerkByNameOrId(item) {
   ) || null;
 }
 
+async function loadCodes() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('codes.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && Array.isArray(json.codes)) {
+      codesData = json;
+      if (currentPage === 'codes') render();
+    }
+  } catch (e) {
+    /* silencioso quando rodando standalone sem codes.json */
+  }
+}
+
 async function loadShrine() {
   if (location.protocol === 'file:') return;
   try {
@@ -1061,6 +1080,94 @@ function renderBuildsView() {
   `;
 }
 
+
+/* ---------- Códigos Ativos (codes.json) ---------- */
+function renderCodesView() {
+  const today = new Date().toISOString().slice(0, 10);
+  const all = Array.isArray(codesData.codes) ? codesData.codes : [];
+  const isExpired = (c) => Boolean(c.expires && c.expires < today);
+  const activeCount = all.filter((c) => !isExpired(c)).length;
+  const redeemedCount = all.filter((c) => !isExpired(c) && state.redeemedCodes?.[c.code]).length;
+  const q = codeFilters.q.trim().toLowerCase();
+
+  const list = all.filter((c) => {
+    const exp = isExpired(c);
+    if (!codeFilters.showExpired && exp) return false;
+    if (codeFilters.cat !== 'all' && c.category !== codeFilters.cat) return false;
+    const red = !!(state.redeemedCodes && state.redeemedCodes[c.code]);
+    if (codeFilters.status === 'pending' && red) return false;
+    if (codeFilters.status === 'redeemed' && !red) return false;
+    if (!q) return true;
+    return `${c.code} ${c.reward} ${c.category || ''}`.toLowerCase().includes(q);
+  });
+
+  const cats = [...new Set(all.map((c) => c.category).filter(Boolean))];
+
+  return `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+        <h2 style="margin:0">Códigos Ativos (${redeemedCount} / ${activeCount} resgatados)</h2>
+        ${codesData.updatedAt ? `<span class="muted-txt" style="font-size:12px">Atualizado em ${esc(codesData.updatedAt)}</span>` : ''}
+      </div>
+      <p class="muted-txt" style="margin:0 0 14px;font-size:13px">
+        Para resgatar no jogo: <b>Loja → Destaques → Resgatar Código</b> (canto inferior esquerdo).
+      </p>
+      <div class="toolbar">
+        <input class="filter-input" id="code-q" type="search" placeholder="Buscar código ou recompensa…" value="${esc(codeFilters.q)}">
+        <select class="filter-input" id="code-cat">
+          <option value="all" ${codeFilters.cat === 'all' ? 'selected' : ''}>Todas categorias</option>
+          ${cats.map((ct) => `<option value="${esc(ct)}" ${codeFilters.cat === ct ? 'selected' : ''}>${esc(ct)}</option>`).join('')}
+        </select>
+        <select class="filter-input" id="code-status">
+          <option value="all" ${codeFilters.status === 'all' ? 'selected' : ''}>Todos</option>
+          <option value="pending" ${codeFilters.status === 'pending' ? 'selected' : ''}>Ainda não resgatados</option>
+          <option value="redeemed" ${codeFilters.status === 'redeemed' ? 'selected' : ''}>Já resgatados</option>
+        </select>
+        <label class="owned-toggle" style="margin:0">
+          <input type="checkbox" id="code-expired" ${codeFilters.showExpired ? 'checked' : ''}>
+          Mostrar expirados
+        </label>
+        <span class="muted-txt" style="font-size:13px">${list.length} exibidos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Resgatado</th>
+              <th>Código</th>
+              <th>Recompensa</th>
+              <th>Categoria</th>
+              <th>Validade</th>
+              <th class="num">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              list.map((c) => {
+                const red = !!(state.redeemedCodes && state.redeemedCodes[c.code]);
+                const exp = isExpired(c);
+                const valTxt = c.expires
+                  ? (exp ? `<span class="bad-txt">Expirado (${esc(c.expires)})</span>` : esc(c.expires.split('-').reverse().join('/')))
+                  : '<span class="good-txt">Permanente</span>';
+                return `
+                  <tr class="${red ? 'owned-row' : ''}">
+                    <td><input type="checkbox" data-redeem-code="${esc(c.code)}" ${red ? 'checked' : ''}></td>
+                    <td><span class="code-badge">${esc(c.code)}</span></td>
+                    <td>${esc(c.reward)}</td>
+                    <td><span class="chip">${esc(c.category || 'Geral')}</span></td>
+                    <td>${valTxt}</td>
+                    <td class="num"><button class="ghost-button small-btn" data-copy-code="${esc(c.code)}" type="button">Copiar</button></td>
+                  </tr>
+                `;
+              }).join('') || '<tr><td colspan="6" class="muted-txt">Nenhum código encontrado com esses filtros.</td></tr>'
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function renderPricesView() {
   const scope = priceFilters.scope || 'all';
   const t = computeTotals(scope);
@@ -1187,9 +1294,9 @@ function renderPricesView() {
         <div class="stat-sub">Necessários: ${fmtN(t.isNeed)} · ~${fmtN(t.isLevelsEst)} níveis de conta</div>
       </article>
       <article class="stat">
-        <div class="stat-label">Economia da estratégia mista</div>
-        <div class="stat-value good">${fmtR(econ)}</div>
-        <div class="stat-sub">Mista ${fmtR(t.packsMixed.cost)} vs Tudo AC ${fmtR(t.packsAll.cost)}</div>
+        <div class="stat-label">Valor gasto (estratégia mista)</div>
+        <div class="stat-value good">${fmtR(t.packsMixed.cost)}</div>
+        <div class="stat-sub">Tudo em AC: ${fmtR(t.packsAll.cost)} · Economia: ${fmtR(econ)}</div>
       </article>
     </div>
 
@@ -1806,6 +1913,7 @@ const PAGE_TITLES = {
   killers: 'Killers',
   perks: 'Perks & Santuário',
   builds: 'Builds & Randomizador',
+  codes: 'Códigos Ativos',
   precos: 'Calculadora AC / IS',
   compras: 'Simulador de Compras',
   dlcs: 'Catálogo de DLCs',
@@ -1829,6 +1937,7 @@ function render() {
     else if (currentPage === 'killers') app.innerHTML = renderCharactersView('Killer');
     else if (currentPage === 'perks') app.innerHTML = renderPerksView();
     else if (currentPage === 'builds') app.innerHTML = renderBuildsView();
+    else if (currentPage === 'codes') app.innerHTML = renderCodesView();
     else if (currentPage === 'precos') app.innerHTML = renderPricesView();
     else if (currentPage === 'compras') app.innerHTML = renderCartView();
     else if (currentPage === 'dlcs') app.innerHTML = renderDLCsView();
@@ -2070,6 +2179,13 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const copyCode = e.target.dataset.copyCode;
+  if (copyCode) {
+    copyText(copyCode);
+    showToast(`Código ${copyCode} copiado!`);
+    return;
+  }
+
   const delIdx = e.target.dataset.cartDel;
   if (delIdx != null) {
     state.cart.splice(Number(delIdx), 1);
@@ -2190,6 +2306,16 @@ document.addEventListener('input', (e) => {
     }
     return;
   }
+  if (id === 'code-q') {
+    codeFilters.q = e.target.value;
+    render();
+    const inp = $('#code-q');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+    }
+    return;
+  }
   if (id === 'build-name') { buildDraft.name = e.target.value; return; }
   if (id === 'build-note') { buildDraft.note = e.target.value; return; }
   if (id === 'build-list-q') {
@@ -2215,6 +2341,16 @@ document.addEventListener('change', (e) => {
   if (t.id === 'char-prestige') { charFilters.prestige = t.value; render(); return; }
   if (t.id === 'char-sort') { charFilters.sort = t.value; render(); return; }
   if (t.id === 'price-wish') { priceFilters.wishOnly = t.checked; render(); return; }
+  if (t.id === 'code-cat') { codeFilters.cat = t.value; render(); return; }
+  if (t.id === 'code-status') { codeFilters.status = t.value; render(); return; }
+  if (t.id === 'code-expired') { codeFilters.showExpired = t.checked; render(); return; }
+  if (t.dataset.redeemCode) {
+    if (!state.redeemedCodes) state.redeemedCodes = {};
+    state.redeemedCodes[t.dataset.redeemCode] = t.checked;
+    saveState();
+    render();
+    return;
+  }
   if (t.id === 'build-role') {
     buildDraft.role = t.value;
     buildDraft.charId = '';
@@ -2330,6 +2466,7 @@ document.addEventListener('change', (e) => {
 const initialHash = location.hash.slice(1);
 setPage(PAGE_TITLES[initialHash] ? initialHash : 'inicio');
 loadShrine();
+loadCodes();
 
 /* ---------- Edição rápida de DLC, Resumo Discord & Custom Data ---------- */
 let editingDlcId = null;
