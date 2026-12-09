@@ -1037,8 +1037,11 @@ function renderCatalogIcon(entry, tab, rar) {
       ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/></svg>'
       : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg>';
 
-  const imgHtml = entry.image
-    ? `<img src="${esc(entry.image)}" alt="${esc(entry.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+  const imgSrc = entry.image
+    ? String(entry.image).replace('https://deadbydaylight.wiki.gg/wiki/Special:FilePath/', 'https://deadbydaylight.wiki.gg/images/')
+    : '';
+  const imgHtml = imgSrc
+    ? `<img src="${esc(imgSrc)}" alt="${esc(entry.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
     : '';
   const fallbackStyle = entry.image ? 'style="display:none"' : '';
 
