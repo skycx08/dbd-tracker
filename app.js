@@ -644,6 +644,38 @@ function renderCharactersView(type) {
 }
 
 /* ---------- Santuário da Semana (shrine.json) & Catálogo de Perks ---------- */
+const GENERAL_PERKS = [
+  // Survivors (14)
+  { role: 'Survivor', en: 'Dark Sense', pt: 'Sentido Obscuro' },
+  { role: 'Survivor', en: 'Déjà Vu', pt: 'Déjà Vu' },
+  { role: 'Survivor', en: 'Hope', pt: 'Esperança' },
+  { role: 'Survivor', en: 'Kindred', pt: 'Parentesco' },
+  { role: 'Survivor', en: 'Lightweight', pt: 'Peso Pena' },
+  { role: 'Survivor', en: 'No One Left Behind', pt: 'Ninguém Fica para Trás' },
+  { role: 'Survivor', en: "Plunderer's Instinct", pt: 'Instinto do Saqueador' },
+  { role: 'Survivor', en: 'Premonition', pt: 'Premonição' },
+  { role: 'Survivor', en: 'Resilience', pt: 'Resiliência' },
+  { role: 'Survivor', en: 'Slippery Meat', pt: 'Carne Escorregadia' },
+  { role: 'Survivor', en: 'Small Game', pt: 'Caça Pequena' },
+  { role: 'Survivor', en: 'Spine Chill', pt: 'Arrepio' },
+  { role: 'Survivor', en: 'This Is Not Happening', pt: 'Isso Não Está Acontecendo' },
+  { role: 'Survivor', en: "We'll Make It", pt: 'Vamos Conseguir' },
+  // Killers (13)
+  { role: 'Killer', en: 'Bitter Murmur', pt: 'Murmúrio Amargo' },
+  { role: 'Killer', en: 'Deerstalker', pt: 'Caçador de Cervos' },
+  { role: 'Killer', en: 'Distressing', pt: 'Angustiante' },
+  { role: 'Killer', en: 'Hex: No One Escapes Death', pt: 'Feitiço: Ninguém Escapa da Morte' },
+  { role: 'Killer', en: 'Hex: Thrill of the Hunt', pt: 'Feitiço: Emoção da Caçada' },
+  { role: 'Killer', en: 'Insidious', pt: 'Insidioso' },
+  { role: 'Killer', en: 'Iron Grasp', pt: 'Aperto de Ferro' },
+  { role: 'Killer', en: 'Scourge Hook: Monstrous Shrine', pt: 'Gancho do Tormento: Santuário Monstruoso' },
+  { role: 'Killer', en: 'Shattered Hope', pt: 'Esperança Despedaçada' },
+  { role: 'Killer', en: 'Sloppy Butcher', pt: 'Açougueiro Desleixado' },
+  { role: 'Killer', en: 'Spies from the Shadows', pt: 'Espiões das Sombras' },
+  { role: 'Killer', en: 'Unrelenting', pt: 'Implacável' },
+  { role: 'Killer', en: 'Whispers', pt: 'Sussurros' },
+];
+
 function getAllPerks() {
   const list = [];
   for (const c of getChars()) {
@@ -660,6 +692,18 @@ function getAllPerks() {
       });
     });
   }
+  GENERAL_PERKS.forEach((gp, i) => {
+    list.push({
+      cid: 'GENERAL',
+      idx: i,
+      isGeneral: true,
+      char: { id: 'GENERAL', name: 'General (Default)', namePt: 'Geral (Padrão)' },
+      role: gp.role,
+      enName: gp.en,
+      ptName: gp.pt,
+      owned: true,
+    });
+  });
   return list;
 }
 
@@ -735,7 +779,7 @@ function renderActiveShrinePanel() {
                     <td>${match ? (has ? '<span class="good-txt">Desbloqueada</span>' : '<span class="bad-txt">Faltando</span>') : '—'}</td>
                     <td class="num">
                       ${
-                        match
+                        match && !match.isGeneral
                           ? `<button class="ghost-button small-btn" data-toggle-perk="${esc(match.cid)}:${match.idx}" type="button">${has ? 'Desmarcar' : 'Marcar como obtida'}</button>`
                           : '—'
                       }
@@ -817,7 +861,7 @@ function renderPerksView() {
                   const display = S().lang === 'pt' ? p.ptName : p.enName;
                   return `
                     <tr class="${p.owned ? 'owned-row' : ''}">
-                      <td><input type="checkbox" data-toggle-perk-chk="${esc(p.cid)}:${p.idx}" ${p.owned ? 'checked' : ''}></td>
+                      <td>${p.isGeneral ? '<span class="chip" title="Perk padrão do jogo base">Padrão</span>' : `<input type="checkbox" data-toggle-perk-chk="${esc(p.cid)}:${p.idx}" ${p.owned ? 'checked' : ''}>`}</td>
                       <td><b>${esc(display)}</b>${S().lang === 'pt' && p.enName !== p.ptName ? `<div class="muted-txt" style="font-size:11px">${esc(p.enName)}</div>` : ''}</td>
                       <td>${esc(charName(p.char))}</td>
                       <td><span class="chip">${esc(p.role)}</span></td>
