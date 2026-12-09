@@ -13,7 +13,7 @@ function normalizeImage(raw) {
   base = base
     .replace(/\.(png|webp|jpg|jpeg)$/i, '')
     .replace(/^T_UI_hud_umg_survivorMagicItems_/i, 'iconItems_')
-    .replace(/^T_UI_/i, '')
+    .replace(/^T_(?:UI_)?/i, '')
     .replace(/^Icons_Addon_/i, 'iconAddon_');
   const capitalized = base.charAt(0).toUpperCase() + base.slice(1);
   return `https://deadbydaylight.wiki.gg/images/${encodeURIComponent(capitalized)}.png`;
