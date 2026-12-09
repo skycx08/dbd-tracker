@@ -801,3 +801,12 @@ footer span { color: var(--accent2); padding: 0 5px; }
   padding: 7px 10px;
   font-size: 13px;
 }
+.dlc-card.has-wish {
+  border-color: var(--gold);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.chip.wish {
+  color: var(--gold);
+  border-color: #6b542b;
+  background: rgba(215, 173, 104, 0.12);
+}

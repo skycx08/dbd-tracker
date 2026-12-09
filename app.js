@@ -88,7 +88,7 @@ function loadState() {
 let state = loadState();
 let currentPage = 'inicio';
 let charFilters = { q: '', owned: 'all', lic: 'all', prestige: 'all', sort: 'name' };
-let dlcFilters = { q: '', type: 'all', owned: 'all', deal: 'all' };
+let dlcFilters = { q: '', type: 'all', owned: 'all', deal: 'all', wishOnly: false };
 let priceFilters = { q: '', type: 'all', status: 'all', scope: 'all', wishOnly: false };
 let perkFilters = { q: '', role: 'all', owned: 'all', sort: 'char' };
 let buildDraft = { role: 'Survivor', onlyOwned: true, name: '', charId: '', note: '', perks: ['', '', '', ''] };
@@ -1587,6 +1587,8 @@ function renderDLCsView() {
 
     const effPrice = d.avail ? (d.final != null ? d.final : (typeof d.price === 'number' ? d.price : null)) : null;
     const ch = (d.chars || []).map((id) => getById()[id]).filter(Boolean);
+    const hasWish = ch.some((c) => !!state.wishlist[c.id]);
+    if (dlcFilters.wishOnly && !hasWish) return false;
     const miss = ch.filter((c) => !isOwned(c));
     const eq = miss.reduce((s, c) => s + acCost(c), 0) * rate;
     const isCheaper = d.avail && effPrice != null && miss.length > 0 && (effPrice === 0 || effPrice < eq);
@@ -1599,8 +1601,15 @@ function renderDLCsView() {
     return hay.includes(q);
   });
 
+  const dlcHasWish = (dl) => (dl.chars || []).some((id) => !!state.wishlist[id]);
   if (fo !== 'unavail') {
-    list.sort((a, b) => (a.avail === b.avail ? a.id.localeCompare(b.id) : a.avail ? -1 : 1));
+    list.sort((a, b) => {
+      if (a.avail !== b.avail) return a.avail ? -1 : 1;
+      const wa = dlcHasWish(a);
+      const wb = dlcHasWish(b);
+      if (wa !== wb) return wa ? -1 : 1;
+      return a.id.localeCompare(b.id);
+    });
   }
 
   const cards = list
@@ -1612,6 +1621,7 @@ function renderDLCsView() {
       const eq = miss.reduce((s, c) => s + acCost(c), 0) * rate;
       const inc = (d.includes || []).map((id) => getDlcById()[id]?.name).filter(Boolean);
       const inCart = state.cart.some((x) => x.kind === 'dlc' && x.id === d.id);
+      const hasWish = ch.some((c) => !!state.wishlist[c.id]);
 
       let verdict = '<span class="muted-txt">—</span>';
       if (a) verdict = '<span class="good-txt">Adquirida</span>';
@@ -1637,18 +1647,19 @@ function renderDLCsView() {
           : '';
 
       return `
-        <article class="panel dlc-card ${a ? 'owned' : ''} ${!d.avail ? 'na' : ''}" data-dlc-id="${esc(d.id)}">
+        <article class="panel dlc-card ${a ? 'owned' : ''} ${!d.avail ? 'na' : ''} ${hasWish ? 'has-wish' : ''}" data-dlc-id="${esc(d.id)}">
           <div>
             <div class="dlc-head">
               <strong>${esc(d.name)}</strong>
               <span class="chip">${esc(d.type)}</span>
               ${d.kind ? `<span class="chip">${esc(d.kind)}</span>` : ''}
+              ${hasWish ? '<span class="chip wish">★ Contém desejado</span>' : ''}
               ${d.avail && d.final != null && d.minPrice != null && d.final <= d.minPrice + 0.01 ? '<span class="chip hist">Menor preço histórico ★</span>' : ''}
               ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">SteamDB ↗</a>` : ''}
             </div>
             ${inc.length ? `<div class="muted-txt" style="font-size:12px">Inclui DLCs: ${esc(inc.join(', '))}</div>` : ''}
             <div class="dlc-chars">
-              ${ch.map((c) => `<span class="chip ${isOwned(c) ? 'base' : ''}">${esc(charName(c))}</span>`).join('')}
+              ${ch.map((c) => `<span class="chip ${isOwned(c) ? 'base' : state.wishlist[c.id] ? 'wish' : ''}">${state.wishlist[c.id] ? '★ ' : ''}${esc(charName(c))}</span>`).join('')}
             </div>
             <div class="dlc-metrics">
               <span>Preço: <b>${priceText}</b></span>
@@ -1694,6 +1705,10 @@ function renderDLCsView() {
         <option value="cheaper" ${fd === 'cheaper' ? 'selected' : ''}>Mais barata que AC</option>
         <option value="hist" ${fd === 'hist' ? 'selected' : ''}>No menor preço histórico</option>
       </select>
+      <label class="owned-toggle" style="margin:0">
+        <input type="checkbox" id="dlc-wish" ${dlcFilters.wishOnly ? 'checked' : ''}>
+        ★ Só com desejados
+      </label>
       <span class="muted-txt" style="font-size:13px">${list.length} DLCs</span>
     </div>
     <div class="dlc-list">${cards || '<p class="muted-txt">Nenhuma DLC encontrada.</p>'}</div>
@@ -2203,6 +2218,7 @@ document.addEventListener('change', (e) => {
   if (t.id === 'dlc-type') { dlcFilters.type = t.value; render(); return; }
   if (t.id === 'dlc-owned') { dlcFilters.owned = t.value; render(); return; }
   if (t.id === 'dlc-deal') { dlcFilters.deal = t.value; render(); return; }
+  if (t.id === 'dlc-wish') { dlcFilters.wishOnly = t.checked; render(); return; }
 
   if (t.id === 'cfg-lang') { S().lang = t.value; saveState(); render(); return; }
   if (t.id === 'cfg-img') { S().img = t.value === '1'; saveState(); render(); return; }
