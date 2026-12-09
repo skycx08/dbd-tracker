@@ -8,11 +8,15 @@ function normalizeImage(raw) {
   const s = String(raw).trim();
   if (!s) return '';
   if (/^https?:\/\//i.test(s)) return s;
-  const base = s.split('/').pop() || '';
+  let base = s.split('/').pop() || '';
   if (!base) return '';
-  const clean = base.replace(/\.(png|webp|jpg|jpeg)$/i, '');
-  const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
-  return `https://deadbydaylight.wiki.gg/wiki/Special:FilePath/${encodeURIComponent(capitalized)}.png`;
+  base = base
+    .replace(/\.(png|webp|jpg|jpeg)$/i, '')
+    .replace(/^T_UI_hud_umg_survivorMagicItems_/i, 'iconItems_')
+    .replace(/^T_UI_/i, '')
+    .replace(/^Icons_Addon_/i, 'iconAddon_');
+  const capitalized = base.charAt(0).toUpperCase() + base.slice(1);
+  return `https://deadbydaylight.wiki.gg/images/${encodeURIComponent(capitalized)}.png`;
 }
 
 function cleanList(rawMap) {
@@ -26,7 +30,7 @@ function cleanList(rawMap) {
     out.push({
       id,
       name,
-      description: String(entry.description || '').replace(/\s+/g, ' ').trim(),
+      description: String(entry.description || '').replace(/<br\s*\/?>/gi, ' · ').replace(/<[^>]+>/g, '').replace(/([.!?:;])([A-Z])/g, '$1 $2').replace(/,([A-Za-z])/g, ', $1').replace(/(\s*·\s*)+/g, ' · ').replace(/\s+/g, ' ').trim(),
       rarity: String(entry.rarity || 'none').toLowerCase(),
       role: String(entry.role || 'none').toLowerCase(),
       parent,
