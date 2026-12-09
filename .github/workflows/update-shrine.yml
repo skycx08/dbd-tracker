@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dbd-tracker-writes
+  cancel-in-progress: false
+
 jobs:
   update-shrine:
     runs-on: ubuntu-latest
@@ -31,7 +35,20 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add shrine.json
             git commit -m "chore: atualizar Santuário dos Segredos"
-            git push
+
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main && git push origin HEAD:main; then
+                exit 0
+              fi
+
+              git rebase --abort 2>/dev/null || true
+              echo "Push rejeitado ou rebase com conflito (tentativa $attempt/3)."
+              sleep 5
+            done
+
+            echo "Não foi possível atualizar main após 3 tentativas." >&2
+            exit 1
           else
             echo "Sem alterações em shrine.json"
           fi
