@@ -99,7 +99,9 @@ let buildDraft = { role: 'Survivor', onlyOwned: true, name: '', charId: '', note
 let buildListFilter = { q: '', role: 'all' };
 let shrineData = { updatedAt: '', start: null, end: null, perks: [] };
 let codeFilters = { q: '', cat: 'all', status: 'all', showExpired: false };
-let codesData = {"updatedAt": "2026-12-09", "codes": [{"code": "HARTSHORNE", "reward": "Amuleto Bunny Ride", "category": "Cosmético", "expires": "2027-01-01"}, {"code": "DBDDY", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHS", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHH", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "ROADTRIP", "reward": "Torso Dark Bomber (Shane Wiigwaas)", "category": "Cosmético", "expires": "2027-10-01"}, {"code": "IFLOOKSCOULDCHILL", "reward": "Cosméticos Olhos Gelados (Killers originais)", "category": "Cosmético", "expires": null}, {"code": "REDDIT1MIL", "reward": "Insígnia Corvo 8-bit", "category": "Cosmético", "expires": null}, {"code": "WARRIORPUPPERS", "reward": "Amuleto Warrior Puppers", "category": "Cosmético", "expires": null}, {"code": "LETSROLL", "reward": "Amuleto Miniatura de Dwight", "category": "Cosmético", "expires": null}, {"code": "PRIDE", "reward": "Amuleto Bandeira Arco-Íris", "category": "Orgulho", "expires": null}, {"code": "PRIDE2022", "reward": "Amuleto Bandeira do Orgulho 2022", "category": "Orgulho", "expires": null}, {"code": "CAWCAW", "reward": "Amuleto Penas do Orgulho", "category": "Orgulho", "expires": null}, {"code": "KINDRD", "reward": "Amuleto Olhar do Orgulho", "category": "Orgulho", "expires": null}, {"code": "BDGPRIDE", "reward": "Insígnia Jogador Orgulhoso", "category": "Orgulho", "expires": null}, {"code": "BDGPRG", "reward": "Insígnia Orgulho do Progresso", "category": "Orgulho", "expires": null}, {"code": "BDGL", "reward": "Insígnia Orgulho WLW", "category": "Orgulho", "expires": null}, {"code": "BDGM", "reward": "Insígnia Orgulho MLM", "category": "Orgulho", "expires": null}, {"code": "BDGB", "reward": "Insígnia Orgulho Bissexual", "category": "Orgulho", "expires": null}, {"code": "BDGP", "reward": "Insígnia Orgulho Pansexual", "category": "Orgulho", "expires": null}, {"code": "BDGT", "reward": "Insígnia Orgulho Trans", "category": "Orgulho", "expires": null}, {"code": "BDGGQ", "reward": "Insígnia Orgulho Genderqueer", "category": "Orgulho", "expires": null}, {"code": "BDGGF", "reward": "Insígnia Orgulho Genderfluid", "category": "Orgulho", "expires": null}, {"code": "BDGNB", "reward": "Insígnia Orgulho Não-Binário", "category": "Orgulho", "expires": null}, {"code": "BDGIS", "reward": "Insígnia Orgulho Intersex", "category": "Orgulho", "expires": null}, {"code": "BDGAG", "reward": "Insígnia Orgulho Agênero", "category": "Orgulho", "expires": null}, {"code": "BDG2S", "reward": "Insígnia Orgulho Dois Espíritos", "category": "Orgulho", "expires": null}, {"code": "BDGPA", "reward": "Insígnia Orgulho Poliamoroso", "category": "Orgulho", "expires": null}, {"code": "BDGAS", "reward": "Insígnia Orgulho Assexual", "category": "Orgulho", "expires": null}, {"code": "BDGAR", "reward": "Insígnia Orgulho Aromântico", "category": "Orgulho", "expires": null}, {"code": "BDGDM", "reward": "Insígnia Orgulho Demissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGL", "reward": "Amuleto Bandeira Lésbica", "category": "Orgulho", "expires": null}, {"code": "MFLAG", "reward": "Amuleto Bandeira MLM", "category": "Orgulho", "expires": null}, {"code": "FLAGB", "reward": "Amuleto Bandeira Bissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGP", "reward": "Amuleto Bandeira Pansexual", "category": "Orgulho", "expires": null}, {"code": "FLAGT", "reward": "Amuleto Bandeira Transgênero", "category": "Orgulho", "expires": null}, {"code": "ISFLAG", "reward": "Amuleto Bandeira Intersex", "category": "Orgulho", "expires": null}, {"code": "AFLAGG", "reward": "Amuleto Bandeira Agênero", "category": "Orgulho", "expires": null}, {"code": "GFLAGF", "reward": "Amuleto Bandeira Genderfluid", "category": "Orgulho", "expires": null}, {"code": "NBFLAG", "reward": "Amuleto Bandeira Não-Binária", "category": "Orgulho", "expires": null}, {"code": "GFLAGQ", "reward": "Amuleto Bandeira Genderqueer", "category": "Orgulho", "expires": null}, {"code": "AFLAGS", "reward": "Amuleto Bandeira Assexual", "category": "Orgulho", "expires": null}, {"code": "POLYFLAG", "reward": "Amuleto Bandeira Poliamorosa", "category": "Orgulho", "expires": null}, {"code": "DEMISFLAG", "reward": "Amuleto Bandeira Demissexual", "category": "Orgulho", "expires": null}, {"code": "AROMFLAG", "reward": "Amuleto Bandeira Aromântica", "category": "Orgulho", "expires": null}, {"code": "TWOSFLAG", "reward": "Amuleto Bandeira Dois Espíritos", "category": "Orgulho", "expires": null}]};
+let catalogFilters = { tab: 'items', q: '', role: 'all', origin: 'all', rarity: 'all', page: 1, perPage: 30 };
+let catalogData = (typeof EMBEDDED_CATALOG !== 'undefined' && EMBEDDED_CATALOG) ? EMBEDDED_CATALOG : { updatedAt: '', items: [], addons: [], offerings: [] };
+let codesData = {"updatedAt": "2026-12-09", "codes": [{"code": "SANTACLOWNBNR", "reward": "Banner Santa's Best Effort", "category": "Cosmético", "expires": "2026-12-31"}, {"code": "HARTSHORNE", "reward": "Amuleto Bunny Ride", "category": "Cosmético", "expires": "2027-01-01"}, {"code": "DBDDY", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHS", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "DBDXHH", "reward": "200.000 Bloodpoints", "category": "Bloodpoints", "expires": "2026-12-31"}, {"code": "ROADTRIP", "reward": "Torso Dark Bomber (Shane Wiigwaas)", "category": "Cosmético", "expires": "2027-10-01"}, {"code": "IFLOOKSCOULDCHILL", "reward": "Cosméticos Olhos Gelados (Killers originais)", "category": "Cosmético", "expires": null}, {"code": "REDDIT1MIL", "reward": "Insígnia Corvo 8-bit", "category": "Cosmético", "expires": null}, {"code": "WARRIORPUPPERS", "reward": "Amuleto Warrior Puppers", "category": "Cosmético", "expires": null}, {"code": "LETSROLL", "reward": "Amuleto Miniatura de Dwight", "category": "Cosmético", "expires": null}, {"code": "PRIDE", "reward": "Amuleto Bandeira Arco-Íris", "category": "Orgulho", "expires": null}, {"code": "PRIDE2022", "reward": "Amuleto Bandeira do Orgulho 2022", "category": "Orgulho", "expires": null}, {"code": "CAWCAW", "reward": "Amuleto Penas do Orgulho", "category": "Orgulho", "expires": null}, {"code": "KINDRD", "reward": "Amuleto Olhar do Orgulho", "category": "Orgulho", "expires": null}, {"code": "BDGPRIDE", "reward": "Insígnia Jogador Orgulhoso", "category": "Orgulho", "expires": null}, {"code": "BDGPRG", "reward": "Insígnia Orgulho do Progresso", "category": "Orgulho", "expires": null}, {"code": "BDGL", "reward": "Insígnia Orgulho WLW", "category": "Orgulho", "expires": null}, {"code": "BDGM", "reward": "Insígnia Orgulho MLM", "category": "Orgulho", "expires": null}, {"code": "BDGB", "reward": "Insígnia Orgulho Bissexual", "category": "Orgulho", "expires": null}, {"code": "BDGP", "reward": "Insígnia Orgulho Pansexual", "category": "Orgulho", "expires": null}, {"code": "BDGT", "reward": "Insígnia Orgulho Trans", "category": "Orgulho", "expires": null}, {"code": "BDGGQ", "reward": "Insígnia Orgulho Genderqueer", "category": "Orgulho", "expires": null}, {"code": "BDGGF", "reward": "Insígnia Orgulho Genderfluid", "category": "Orgulho", "expires": null}, {"code": "BDGNB", "reward": "Insígnia Orgulho Não-Binário", "category": "Orgulho", "expires": null}, {"code": "BDGIS", "reward": "Insígnia Orgulho Intersex", "category": "Orgulho", "expires": null}, {"code": "BDGAG", "reward": "Insígnia Orgulho Agênero", "category": "Orgulho", "expires": null}, {"code": "BDG2S", "reward": "Insígnia Orgulho Dois Espíritos", "category": "Orgulho", "expires": null}, {"code": "BDGPA", "reward": "Insígnia Orgulho Poliamoroso", "category": "Orgulho", "expires": null}, {"code": "BDGAS", "reward": "Insígnia Orgulho Assexual", "category": "Orgulho", "expires": null}, {"code": "BDGAR", "reward": "Insígnia Orgulho Aromântico", "category": "Orgulho", "expires": null}, {"code": "BDGDM", "reward": "Insígnia Orgulho Demissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGL", "reward": "Amuleto Bandeira Lésbica", "category": "Orgulho", "expires": null}, {"code": "MFLAG", "reward": "Amuleto Bandeira MLM", "category": "Orgulho", "expires": null}, {"code": "FLAGB", "reward": "Amuleto Bandeira Bissexual", "category": "Orgulho", "expires": null}, {"code": "FLAGP", "reward": "Amuleto Bandeira Pansexual", "category": "Orgulho", "expires": null}, {"code": "FLAGT", "reward": "Amuleto Bandeira Transgênero", "category": "Orgulho", "expires": null}, {"code": "ISFLAG", "reward": "Amuleto Bandeira Intersex", "category": "Orgulho", "expires": null}, {"code": "AFLAGG", "reward": "Amuleto Bandeira Agênero", "category": "Orgulho", "expires": null}, {"code": "GFLAGF", "reward": "Amuleto Bandeira Genderfluid", "category": "Orgulho", "expires": null}, {"code": "NBFLAG", "reward": "Amuleto Bandeira Não-Binária", "category": "Orgulho", "expires": null}, {"code": "GFLAGQ", "reward": "Amuleto Bandeira Genderqueer", "category": "Orgulho", "expires": null}, {"code": "AFLAGS", "reward": "Amuleto Bandeira Assexual", "category": "Orgulho", "expires": null}, {"code": "POLYFLAG", "reward": "Amuleto Bandeira Poliamorosa", "category": "Orgulho", "expires": null}, {"code": "DEMISFLAG", "reward": "Amuleto Bandeira Demissexual", "category": "Orgulho", "expires": null}, {"code": "AROMFLAG", "reward": "Amuleto Bandeira Aromântica", "category": "Orgulho", "expires": null}, {"code": "TWOSFLAG", "reward": "Amuleto Bandeira Dois Espíritos", "category": "Orgulho", "expires": null}]};
 
 function saveState() {
   try {
@@ -728,6 +730,21 @@ function findPerkByNameOrId(item) {
   ) || null;
 }
 
+async function loadCatalog() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('catalog.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && Array.isArray(json.items)) {
+      catalogData = json;
+      if (currentPage === 'catalog') render();
+    }
+  } catch (e) {
+    /* silencioso quando rodando standalone sem catalog.json */
+  }
+}
+
 async function loadCodes() {
   if (location.protocol === 'file:') return;
   try {
@@ -923,6 +940,265 @@ function renderPerksView() {
 }
 
 
+/* ---------- Catálogo (Itens, Add-ons & Oferendas) ---------- */
+const RARITY_LABELS = {
+  common: 'Comum',
+  uncommon: 'Incomum',
+  rare: 'Rara',
+  veryrare: 'Muito Rara',
+  visceral: 'Visceral',
+  none: 'Sem raridade',
+};
+
+const ITEM_PARENT_LABELS = {
+  toolbox: 'Caixa de Ferramentas',
+  medkit: 'Kit Médico',
+  flashlight: 'Lanterna',
+  map: 'Mapa',
+  key: 'Chave',
+  firecracker: 'Bombinha',
+  fogvial: 'Frasco de Névoa',
+};
+
+const OFFERING_ROLE_LABELS = {
+  survivor: 'Sobrevivente',
+  killer: 'Assassino',
+  points: 'Bloodpoints',
+  world: 'Mapa / Reino',
+  proceduralgeneration: 'Geração de Mapa',
+  atmosphere: 'Atmosfera / Névoa',
+  lighting: 'Iluminação',
+};
+
+const CATALOG_TAB_META = {
+  items: {
+    title: 'Itens & Poderes',
+    sub: 'Equipamentos de sobrevivente e poderes de killer',
+    ico: '🧰',
+  },
+  addons: {
+    title: 'Complementos (Add-ons)',
+    sub: 'Modificadores de itens e poderes',
+    ico: '🧩',
+  },
+  offerings: {
+    title: 'Oferendas',
+    sub: 'Efeitos de partida, mapas e raridades',
+    ico: '⬡',
+  },
+};
+
+function getCatalogPowerMap() {
+  const map = {};
+  for (const it of (catalogData.items || [])) {
+    if (it.id) map[it.id] = it.name;
+  }
+  return map;
+}
+
+function getCatalogOrigin(entry, tab, powerMap) {
+  if (tab === 'items') {
+    if (entry.role === 'killer') return 'Poder de Killer';
+    return ITEM_PARENT_LABELS[entry.parent] || (entry.role === 'survivor' ? 'Item de Sobrevivente' : 'Geral');
+  }
+  if (tab === 'addons') {
+    if (entry.role === 'killer') {
+      return powerMap[entry.parent] || entry.parent || 'Poder de Killer';
+    }
+    const idLow = String(entry.id || '').toLowerCase();
+    if (idLow.includes('medkit')) return 'Kit Médico';
+    if (idLow.includes('flashlight')) return 'Lanterna';
+    if (idLow.includes('toolbox')) return 'Caixa de Ferramentas';
+    if (idLow.includes('map')) return 'Mapa';
+    if (idLow.includes('key')) return 'Chave';
+    if (idLow.includes('fogvial')) return 'Frasco de Névoa';
+    return 'Item de Sobrevivente';
+  }
+  return OFFERING_ROLE_LABELS[entry.role] || entry.role || 'Todos';
+}
+
+function formatCatalogDesc(desc) {
+  const cleaned = String(desc || 'Sem descrição.')
+    .replace(/<br\s*\/?>/gi, ' · ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/(\s*·\s*)+/g, ' · ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return esc(cleaned)
+    .replace(/(POWER:|SPECIAL ABILITY:|SPECIAL ITEM:|SPECIAL AFFLICTION:|SPECIAL INTERACTION:)/g, '<b>$1</b>');
+}
+
+function renderCatalogIcon(entry, tab, rar) {
+  const fallbackSvg = tab === 'offerings'
+    ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>'
+    : tab === 'addons'
+      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/></svg>'
+      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg>';
+
+  const imgHtml = entry.image
+    ? `<img src="${esc(entry.image)}" alt="${esc(entry.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const fallbackStyle = entry.image ? 'style="display:none"' : '';
+
+  if (tab === 'offerings') {
+    return `
+      <div class="cat-icon-wrap is-offering">
+        <div class="cat-icon-hex rarity-border-${rar}">
+          ${imgHtml}
+          <span class="cat-icon-fallback" ${fallbackStyle}>${fallbackSvg}</span>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="cat-icon-wrap rarity-border-${rar}">
+      ${imgHtml}
+      <span class="cat-icon-fallback" ${fallbackStyle}>${fallbackSvg}</span>
+    </div>
+  `;
+}
+
+function renderCatalogView() {
+  const items = catalogData.items || [];
+  const addons = catalogData.addons || [];
+  const offerings = catalogData.offerings || [];
+  const totalLoaded = items.length + addons.length + offerings.length;
+
+  if (!totalLoaded) {
+    return `
+      <div class="panel">
+        <h2>Catálogo de Itens, Complementos &amp; Oferendas</h2>
+        <p class="muted-txt" style="margin:0;font-size:13px">
+          Nenhum dado carregado ainda de <code>catalog.json</code>. Rode <code>node scripts/update_catalog.mjs</code> e mantenha o <code>catalog.json</code> na raiz do repositório.
+        </p>
+      </div>
+    `;
+  }
+
+  const tab = catalogFilters.tab;
+  const meta = CATALOG_TAB_META[tab] || CATALOG_TAB_META.items;
+  const rawList = tab === 'addons' ? addons : tab === 'offerings' ? offerings : items;
+  const powerMap = getCatalogPowerMap();
+
+  const survCount = rawList.filter((e) => e.role === 'survivor').length;
+  const killCount = rawList.filter((e) => e.role === 'killer').length;
+
+  const origins = Array.from(new Set(rawList.map((e) => getCatalogOrigin(e, tab, powerMap)))).sort((a, b) => a.localeCompare(b, 'pt'));
+  const q = catalogFilters.q.trim().toLowerCase();
+
+  const filtered = rawList.filter((e) => {
+    if (catalogFilters.rarity !== 'all' && (e.rarity || 'none') !== catalogFilters.rarity) return false;
+    const orig = getCatalogOrigin(e, tab, powerMap);
+    if (catalogFilters.origin !== 'all' && orig !== catalogFilters.origin) return false;
+    if (!q) return true;
+    const hay = `${e.name} ${e.description} ${orig} ${e.id}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const perPage = catalogFilters.perPage === 'all' ? Math.max(1, filtered.length) : Number(catalogFilters.perPage) || 30;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const page = Math.min(Math.max(1, catalogFilters.page || 1), totalPages);
+  const startIdx = (page - 1) * perPage;
+  const shown = filtered.slice(startIdx, startIdx + perPage);
+
+  return `
+    <div class="cat-subtabs">
+      ${['items', 'addons', 'offerings'].map((k) => {
+        const m = CATALOG_TAB_META[k];
+        const cnt = k === 'items' ? items.length : k === 'addons' ? addons.length : offerings.length;
+        return `
+          <button class="cat-subtab ${tab === k ? 'active' : ''}" data-cat-tab="${k}" type="button">
+            <span class="cat-subtab-ico">${m.ico}</span>
+            <span>
+              <span class="cat-subtab-title">${m.title} <span class="chip">${cnt}</span></span>
+              <span class="cat-subtab-sub">${m.sub}</span>
+            </span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="panel">
+      <div class="cat-hero">
+        <div>
+          <h2 style="margin:0">${meta.title}</h2>
+          <p class="muted-txt" style="margin:4px 0 0;font-size:13px">${meta.sub}${catalogData.updatedAt ? ` · Atualizado em ${esc(catalogData.updatedAt)}` : ''}</p>
+        </div>
+        <div class="cat-kpi-box">
+          <div class="cat-kpi-cell">
+            <div class="cat-kpi-val">${rawList.length}</div>
+            <div class="cat-kpi-lbl">Total disponível</div>
+          </div>
+          <div class="cat-kpi-cell">
+            <div class="cat-kpi-val">${survCount}</div>
+            <div class="cat-kpi-lbl">Sobrevivente</div>
+          </div>
+          <div class="cat-kpi-cell">
+            <div class="cat-kpi-val">${killCount}</div>
+            <div class="cat-kpi-lbl">Assassino</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="cat-filter-bar">
+        <input class="filter-input filter-search" id="cat-q" type="search" placeholder="Busque por nome, efeito ou poder…" value="${esc(catalogFilters.q)}">
+        <select class="filter-input" id="cat-origin">
+          <option value="all" ${catalogFilters.origin === 'all' ? 'selected' : ''}>${tab === 'addons' ? 'Item / Poder: Todos' : 'Categoria: Todas'}</option>
+          ${origins.map((o) => `<option value="${esc(o)}" ${catalogFilters.origin === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+        </select>
+        <select class="filter-input" id="cat-rarity">
+          <option value="all" ${catalogFilters.rarity === 'all' ? 'selected' : ''}>Todas as raridades</option>
+          ${Object.entries(RARITY_LABELS).map(([k, lbl]) => `<option value="${k}" ${catalogFilters.rarity === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+        </select>
+        <button class="ghost-button" id="cat-clear-filters" type="button">↻ Limpar filtros</button>
+      </div>
+
+      <div class="cat-pager">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="muted-txt" style="font-size:12px">Itens por página:</span>
+          <select class="filter-input small-input" id="cat-per-page">
+            ${[30, 60, 100, 'all'].map((n) => `<option value="${n}" ${String(catalogFilters.perPage) === String(n) ? 'selected' : ''}>${n === 'all' ? 'Todos' : n}</option>`).join('')}
+          </select>
+          <span class="muted-txt" style="font-size:12px">(${filtered.length} resultados)</span>
+        </div>
+        <div class="cat-pager-nav">
+          <button class="ghost-button" id="cat-prev-page" type="button" ${page <= 1 ? 'disabled' : ''}>‹ Anterior</button>
+          <span class="muted-txt" style="font-size:12.5px">Página <b>${page}</b> de <b>${totalPages}</b></span>
+          <button class="ghost-button" id="cat-next-page" type="button" ${page >= totalPages ? 'disabled' : ''}>Próxima ›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-grid">
+      ${
+        shown
+          .map((e, i) => {
+            const rar = RARITY_LABELS[e.rarity] ? e.rarity : 'none';
+            const orig = getCatalogOrigin(e, tab, powerMap);
+            const num = String(startIdx + i + 1).padStart(3, '0');
+            return `
+              <article class="cat-card">
+                <span class="cat-card-num">${num}</span>
+                ${renderCatalogIcon(e, tab, rar)}
+                <div class="cat-card-body">
+                  <div class="cat-card-kicker rarity-txt-${rar}">${esc(RARITY_LABELS[rar])} · ${esc(orig)}</div>
+                  <div class="cat-card-title">${esc(e.name)}</div>
+                  <div class="cat-card-desc" title="${esc(e.description)}">${formatCatalogDesc(e.description)}</div>
+                  <div class="cat-card-foot">
+                    <a href="${wikiUrl(e.name)}" target="_blank" rel="noopener noreferrer">Ver detalhes na Wiki ↗</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('') || '<div class="panel muted-txt" style="grid-column:1/-1">Nenhum item encontrado com esses filtros.</div>'
+      }
+    </div>
+  `;
+}
+
 /* ---------- Builds (Randomizador & Salvas) ---------- */
 function randomizeBuildDraft() {
   const pool = getAllPerks().filter(
@@ -1082,14 +1358,11 @@ function renderBuildsView() {
 
 
 /* ---------- Códigos Ativos (codes.json) ---------- */
-function renderCodesView() {
+function getFilteredCodes() {
   const today = new Date().toISOString().slice(0, 10);
   const all = Array.isArray(codesData.codes) ? codesData.codes : [];
   const isExpired = (c) => Boolean(c.expires && c.expires < today);
-  const activeCount = all.filter((c) => !isExpired(c)).length;
-  const redeemedCount = all.filter((c) => !isExpired(c) && state.redeemedCodes?.[c.code]).length;
   const q = codeFilters.q.trim().toLowerCase();
-
   const list = all.filter((c) => {
     const exp = isExpired(c);
     if (!codeFilters.showExpired && exp) return false;
@@ -1100,6 +1373,13 @@ function renderCodesView() {
     if (!q) return true;
     return `${c.code} ${c.reward} ${c.category || ''}`.toLowerCase().includes(q);
   });
+  return { all, list, isExpired };
+}
+
+function renderCodesView() {
+  const { all, list, isExpired } = getFilteredCodes();
+  const activeCount = all.filter((c) => !isExpired(c)).length;
+  const redeemedCount = all.filter((c) => !isExpired(c) && state.redeemedCodes?.[c.code]).length;
 
   const cats = [...new Set(all.map((c) => c.category).filter(Boolean))];
 
@@ -1128,6 +1408,10 @@ function renderCodesView() {
           Mostrar expirados
         </label>
         <span class="muted-txt" style="font-size:13px">${list.length} exibidos</span>
+        <div style="display:flex;gap:6px;margin-left:auto">
+          <button class="ghost-button small-btn" id="codes-mark-all" type="button" ${list.length ? '' : 'disabled'}>Marcar todos</button>
+          <button class="ghost-button small-btn" id="codes-unmark-all" type="button" ${list.length ? '' : 'disabled'}>Desmarcar todos</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -1913,6 +2197,7 @@ const PAGE_TITLES = {
   killers: 'Killers',
   perks: 'Perks & Santuário',
   builds: 'Builds & Randomizador',
+  catalog: 'Itens, Add-ons & Oferendas',
   codes: 'Códigos Ativos',
   precos: 'Calculadora AC / IS',
   compras: 'Simulador de Compras',
@@ -1924,6 +2209,9 @@ function setPage(p) {
   currentPage = PAGE_TITLES[p] ? p : 'inicio';
   document.querySelectorAll('.nav-link').forEach((a) => {
     a.classList.toggle('active', a.dataset.page === currentPage);
+  });
+  document.querySelectorAll('.nav-sub-link').forEach((a) => {
+    a.classList.toggle('active', currentPage === 'catalog' && a.dataset.catTab === catalogFilters.tab);
   });
   $('#page-title').textContent = PAGE_TITLES[currentPage];
   render();
@@ -1937,6 +2225,7 @@ function render() {
     else if (currentPage === 'killers') app.innerHTML = renderCharactersView('Killer');
     else if (currentPage === 'perks') app.innerHTML = renderPerksView();
     else if (currentPage === 'builds') app.innerHTML = renderBuildsView();
+    else if (currentPage === 'catalog') app.innerHTML = renderCatalogView();
     else if (currentPage === 'codes') app.innerHTML = renderCodesView();
     else if (currentPage === 'precos') app.innerHTML = renderPricesView();
     else if (currentPage === 'compras') app.innerHTML = renderCartView();
@@ -1964,6 +2253,19 @@ document.addEventListener('click', (e) => {
   const nav = e.target.closest('[data-page]');
   if (nav) {
     e.preventDefault();
+    const grp = $('#nav-catalog-group');
+    if (nav.id === 'nav-catalog-toggle') {
+      if (grp) {
+        if (currentPage === 'catalog') {
+          grp.classList.toggle('open');
+          return;
+        }
+        grp.classList.add('open');
+      }
+    } else if (nav.dataset.catTab) {
+      catalogFilters = { ...catalogFilters, tab: nav.dataset.catTab, q: '', role: 'all', origin: 'all', rarity: 'all', page: 1 };
+      if (grp) grp.classList.add('open');
+    }
     location.hash = nav.dataset.page;
     setPage(nav.dataset.page);
     return;
@@ -2306,6 +2608,17 @@ document.addEventListener('input', (e) => {
     }
     return;
   }
+  if (id === 'cat-q') {
+    catalogFilters.q = e.target.value;
+    catalogFilters.page = 1;
+    render();
+    const inp = $('#cat-q');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+    }
+    return;
+  }
   if (id === 'code-q') {
     codeFilters.q = e.target.value;
     render();
@@ -2341,6 +2654,9 @@ document.addEventListener('change', (e) => {
   if (t.id === 'char-prestige') { charFilters.prestige = t.value; render(); return; }
   if (t.id === 'char-sort') { charFilters.sort = t.value; render(); return; }
   if (t.id === 'price-wish') { priceFilters.wishOnly = t.checked; render(); return; }
+  if (t.id === 'cat-origin') { catalogFilters.origin = t.value; catalogFilters.page = 1; render(); return; }
+  if (t.id === 'cat-rarity') { catalogFilters.rarity = t.value; catalogFilters.page = 1; render(); return; }
+  if (t.id === 'cat-per-page') { catalogFilters.perPage = t.value === 'all' ? 'all' : Number(t.value); catalogFilters.page = 1; render(); return; }
   if (t.id === 'code-cat') { codeFilters.cat = t.value; render(); return; }
   if (t.id === 'code-status') { codeFilters.status = t.value; render(); return; }
   if (t.id === 'code-expired') { codeFilters.showExpired = t.checked; render(); return; }
@@ -2467,6 +2783,7 @@ const initialHash = location.hash.slice(1);
 setPage(PAGE_TITLES[initialHash] ? initialHash : 'inicio');
 loadShrine();
 loadCodes();
+loadCatalog();
 
 /* ---------- Edição rápida de DLC, Resumo Discord & Custom Data ---------- */
 let editingDlcId = null;
@@ -2522,6 +2839,43 @@ $('#dlc-edit-reset')?.addEventListener('click', () => {
 });
 
 document.addEventListener('click', (e) => {
+  const catTabBtn = e.target.closest('[data-cat-tab]');
+  if (catTabBtn) {
+    catalogFilters = { tab: catTabBtn.dataset.catTab, q: '', role: 'all', origin: 'all', rarity: 'all', page: 1, perPage: catalogFilters.perPage };
+    document.querySelectorAll('.nav-sub-link').forEach((a) => {
+      a.classList.toggle('active', currentPage === 'catalog' && a.dataset.catTab === catalogFilters.tab);
+    });
+    render();
+    return;
+  }
+  if (e.target.id === 'cat-clear-filters') {
+    catalogFilters = { ...catalogFilters, q: '', role: 'all', origin: 'all', rarity: 'all', page: 1 };
+    render();
+    return;
+  }
+  if (e.target.id === 'cat-prev-page') {
+    catalogFilters.page = Math.max(1, (catalogFilters.page || 1) - 1);
+    render();
+    return;
+  }
+  if (e.target.id === 'cat-next-page') {
+    catalogFilters.page = (catalogFilters.page || 1) + 1;
+    render();
+    return;
+  }
+  if (e.target.id === 'codes-mark-all' || e.target.id === 'codes-unmark-all') {
+    const mark = e.target.id === 'codes-mark-all';
+    const { list } = getFilteredCodes();
+    if (!state.redeemedCodes) state.redeemedCodes = {};
+    for (const c of list) {
+      if (mark) state.redeemedCodes[c.code] = true;
+      else delete state.redeemedCodes[c.code];
+    }
+    saveState();
+    render();
+    showToast(mark ? `${list.length} códigos marcados como resgatados!` : `${list.length} códigos desmarcados.`);
+    return;
+  }
   if (e.target.id === 'copy-summary-btn') {
     const t = computeTotals('all');
     const pct = t.total ? Math.round((t.ownedCount / t.total) * 100) : 0;

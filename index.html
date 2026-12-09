@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17151a">
   <meta name="description" content="Acompanhe sua coleção de Dead by Daylight, personagens, perks, DLCs, custos em Auric Cells, Iridescent Shards e reais.">
   <title>DBD Collection Tracker</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
   <aside class="sidebar">
@@ -20,6 +20,14 @@
       <a class="nav-link" href="#killers" data-page="killers" title="Killers">♜ <span>Killers</span></a>
       <a class="nav-link" href="#perks" data-page="perks" title="Perks">✦ <span>Perks</span></a>
       <a class="nav-link" href="#builds" data-page="builds" title="Builds">❖ <span>Builds</span></a>
+      <div class="nav-group" id="nav-catalog-group">
+        <a class="nav-link" href="#catalog" id="nav-catalog-toggle" data-page="catalog" title="Explorar: Itens, Complementos e Oferendas">◫ <span>Explorar</span><span class="nav-caret">▸</span></a>
+        <div class="nav-sub" id="nav-catalog-sub">
+          <a class="nav-sub-link" href="#catalog" data-page="catalog" data-cat-tab="items">🧰 <span>Itens &amp; Poderes</span></a>
+          <a class="nav-sub-link" href="#catalog" data-page="catalog" data-cat-tab="addons">🧩 <span>Complementos</span></a>
+          <a class="nav-sub-link" href="#catalog" data-page="catalog" data-cat-tab="offerings">⬡ <span>Oferendas</span></a>
+        </div>
+      </div>
       <a class="nav-link" href="#codes" data-page="codes" title="Códigos Ativos">⚑ <span>Códigos</span></a>
       <a class="nav-link" href="#precos" data-page="precos" title="Preços e Calculadora">◉ <span>Preços</span></a>
       <a class="nav-link" href="#compras" data-page="compras" title="Simulador de Compras">▣ <span>Compras</span></a>
@@ -64,6 +72,6 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261209d"></script>
 </body>
 </html>
