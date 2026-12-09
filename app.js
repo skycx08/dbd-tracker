@@ -88,7 +88,7 @@ let currentPage = 'inicio';
 let charFilters = { q: '', owned: 'all', lic: 'all', prestige: 'all', sort: 'name' };
 let dlcFilters = { q: '', type: 'all', owned: 'all', deal: 'all' };
 let priceFilters = { q: '', type: 'all', status: 'all', scope: 'all', wishOnly: false };
-let perkFilters = { q: '', role: 'all', owned: 'all', sort: 'name' };
+let perkFilters = { q: '', role: 'all', owned: 'all', sort: 'char' };
 let shrineData = { updatedAt: '', start: null, end: null, perks: [] };
 
 function saveState() {
