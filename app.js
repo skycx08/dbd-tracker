@@ -27,8 +27,8 @@ const defaults = () => ({
   cart: [], // [{ kind: 'char'|'dlc', id: string, currency: 'AC'|'IS'|'BRL' }]
   builds: [], // [{ id, name, role, charId, perks: [en1..en4], note, createdAt }]
   settings: {
-    ac: DATA.settings?.ac ?? 1195,
-    is_: DATA.settings?.is_ ?? 6118,
+    ac: DATA.settings?.ac ?? 0,
+    is_: DATA.settings?.is_ ?? 0,
     discAC: DATA.settings?.discAC ?? 0,
     discIS: DATA.settings?.discIS ?? 0.5,
     lang: DATA.settings?.lang ?? 'pt',
