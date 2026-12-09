@@ -941,6 +941,15 @@ function renderPerksView() {
 
 
 /* ---------- Catálogo (Itens, Add-ons & Oferendas) ---------- */
+const RARITY_ORDER = {
+  common: 0,
+  uncommon: 1,
+  rare: 2,
+  veryrare: 3,
+  visceral: 4,
+  none: 5,
+};
+
 const RARITY_LABELS = {
   common: 'Comum',
   uncommon: 'Incomum',
@@ -963,6 +972,7 @@ const ITEM_PARENT_LABELS = {
 const OFFERING_ROLE_LABELS = {
   survivor: 'Sobrevivente',
   killer: 'Assassino',
+  none: 'Ambos',
   points: 'Bloodpoints',
   world: 'Mapa / Reino',
   proceduralgeneration: 'Geração de Mapa',
@@ -970,14 +980,71 @@ const OFFERING_ROLE_LABELS = {
   lighting: 'Iluminação',
 };
 
+const KILLER_ADDON_PREFIX_MAP = {
+  beartrap: 'The Trapper',
+  trap: 'The Trapper',
+  bell: 'The Wraith',
+  chainsaw: 'The Hillbilly',
+  hillbillychainsaw: 'The Hillbilly',
+  blinker: 'The Nurse',
+  lastbreath: 'The Nurse',
+  stalker: 'The Shape',
+  phantomtrap: 'The Hag',
+  spark: 'The Doctor',
+  hatchet: 'The Huntress',
+  lfchainsaw: 'The Cannibal',
+  dreaminducer: 'The Nightmare',
+  reversebeartrap: 'The Pig',
+  gasbomb: 'The Clown',
+  phasewalker: 'The Spirit',
+  frenzy: 'The Legion',
+  plague: 'The Plague',
+  ghost: 'The Ghost Face',
+  demogorgon: 'The Demogorgon',
+  kanobo: 'The Oni',
+  harpoon: 'The Deathslinger',
+  tormentmode: 'The Executioner',
+  rush: 'The Blight',
+  k22power: 'The Twins',
+  trickster: 'The Trickster',
+  k24power: 'The Nemesis',
+  k25power: 'The Cenobite',
+  k26power: 'The Artist',
+  theonryo: 'The Onryō',
+  k28: 'The Dredge',
+  k29: 'The Mastermind',
+  k30: 'The Knight',
+  k31: 'The Skull Merchant',
+  k32: 'The Singularity',
+  k33: 'The Xenomorph',
+  k34: 'The Good Guy',
+  k35: 'The Unknown',
+  k36: 'The Lich',
+  k37: 'The Dark Lord',
+  k38: 'The Houndmaster',
+  k39: 'The Ghoul',
+  k40: 'The Animatronic',
+  k41: 'The Krasue',
+  k42: 'The First',
+  k43: 'K43 (Omnipresent Evil)',
+  k44: 'K44 (Will of the Gods)',
+  k45: 'K45 (Bag of Toys)',
+  killer: 'Geral (Killer)',
+};
+
 const CATALOG_TAB_META = {
   items: {
-    title: 'Itens & Poderes',
-    sub: 'Equipamentos de sobrevivente e poderes de killer',
+    title: 'Itens',
+    sub: 'Equipamentos de sobrevivente e itens de partida',
     ico: '🧰',
   },
+  powers: {
+    title: 'Poderes',
+    sub: 'Habilidades exclusivas dos assassinos',
+    ico: '🩸',
+  },
   addons: {
-    title: 'Complementos (Add-ons)',
+    title: 'Complementos',
     sub: 'Modificadores de itens e poderes',
     ico: '🧩',
   },
@@ -997,13 +1064,16 @@ function getCatalogPowerMap() {
 }
 
 function getCatalogOrigin(entry, tab, powerMap) {
+  if (tab === 'powers') return 'Poder de Assassino';
   if (tab === 'items') {
-    if (entry.role === 'killer') return 'Poder de Killer';
     return ITEM_PARENT_LABELS[entry.parent] || (entry.role === 'survivor' ? 'Item de Sobrevivente' : 'Geral');
   }
   if (tab === 'addons') {
     if (entry.role === 'killer') {
-      return powerMap[entry.parent] || entry.parent || 'Poder de Killer';
+      if (entry.parent && powerMap[entry.parent]) return powerMap[entry.parent];
+      const parts = String(entry.id || '').split('_');
+      const pref = (parts[1] || '').toLowerCase();
+      return KILLER_ADDON_PREFIX_MAP[pref] || entry.parent || 'Killer';
     }
     const idLow = String(entry.id || '').toLowerCase();
     if (idLow.includes('medkit')) return 'Kit Médico';
@@ -1014,7 +1084,7 @@ function getCatalogOrigin(entry, tab, powerMap) {
     if (idLow.includes('fogvial')) return 'Frasco de Névoa';
     return 'Item de Sobrevivente';
   }
-  return OFFERING_ROLE_LABELS[entry.role] || entry.role || 'Todos';
+  return OFFERING_ROLE_LABELS[entry.role || 'none'] || entry.role || 'Ambos';
 }
 
 function formatCatalogDesc(desc) {
@@ -1051,19 +1121,15 @@ function renderCatalogIcon(entry, tab, rar) {
     fn = fn.charAt(0).toUpperCase() + fn.slice(1);
     imgSrc = `${parts.join('/')}/${encodeURIComponent(fn)}`;
   }
-  let altSrc = '';
-  if (imgSrc.includes('/IconsFavors_')) {
-    altSrc = imgSrc.replace('/IconsFavors_', '/IconFavors_');
-  } else if (imgSrc.includes('/IconFavors_')) {
-    altSrc = imgSrc.replace('/IconFavors_', '/IconsFavors_');
-  } else if (rawSrc && rawSrc !== imgSrc) {
-    altSrc = rawSrc;
-  }
-  const onErr = altSrc
-    ? `if(!this.dataset.tried){this.dataset.tried='1';this.src='${esc(altSrc)}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}`
-    : `this.style.display='none';this.nextElementSibling.style.display='flex'`;
+  const fallbacks = [];
+  if (imgSrc.includes('/Icon')) fallbacks.push(imgSrc.replace('/Icon', '/Fullicon'));
+  if (imgSrc.includes('/IconsFavors_')) fallbacks.push(imgSrc.replace('/IconsFavors_', '/IconFavors_'));
+  else if (imgSrc.includes('/IconFavors_')) fallbacks.push(imgSrc.replace('/IconFavors_', '/IconsFavors_'));
+  if (rawSrc && rawSrc !== imgSrc && !fallbacks.includes(rawSrc)) fallbacks.push(rawSrc);
+  const fbAttr = fallbacks.length ? ` data-fb="${esc(fallbacks.join('|'))}"` : '';
+  const onErr = "const fb=(this.dataset.fb||'').split('|').filter(Boolean);if(fb.length){this.src=fb.shift();this.dataset.fb=fb.join('|');}else{this.style.display='none';this.nextElementSibling.style.display='flex';}";
   const imgHtml = imgSrc
-    ? `<img src="${esc(imgSrc)}" alt="${esc(entry.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="${onErr}">`
+    ? `<img src="${esc(imgSrc)}" alt="${esc(entry.name)}" loading="lazy" referrerpolicy="no-referrer"${fbAttr} onerror="${onErr}">`
     : '';
   const fallbackStyle = entry.image ? 'style="display:none"' : '';
 
@@ -1086,10 +1152,12 @@ function renderCatalogIcon(entry, tab, rar) {
 }
 
 function renderCatalogView() {
-  const items = catalogData.items || [];
+  const allItems = catalogData.items || [];
+  const items = allItems.filter((e) => e.role !== 'killer');
+  const powers = allItems.filter((e) => e.role === 'killer');
   const addons = catalogData.addons || [];
   const offerings = catalogData.offerings || [];
-  const totalLoaded = items.length + addons.length + offerings.length;
+  const totalLoaded = allItems.length + addons.length + offerings.length;
 
   if (!totalLoaded) {
     return `
@@ -1104,11 +1172,15 @@ function renderCatalogView() {
 
   const tab = catalogFilters.tab;
   const meta = CATALOG_TAB_META[tab] || CATALOG_TAB_META.items;
-  const rawList = tab === 'addons' ? addons : tab === 'offerings' ? offerings : items;
+  const rawList = tab === 'powers' ? powers : tab === 'addons' ? addons : tab === 'offerings' ? offerings : items;
   const powerMap = getCatalogPowerMap();
 
   const survCount = rawList.filter((e) => e.role === 'survivor').length;
   const killCount = rawList.filter((e) => e.role === 'killer').length;
+  const kpi2Val = (tab === 'items' || tab === 'powers') ? rawList.filter((e) => e.rarity === 'common' || e.rarity === 'uncommon').length : survCount;
+  const kpi2Lbl = (tab === 'items' || tab === 'powers') ? 'Comum / Incomum' : 'Sobrevivente';
+  const kpi3Val = (tab === 'items' || tab === 'powers') ? rawList.filter((e) => e.rarity === 'rare' || e.rarity === 'veryrare' || e.rarity === 'visceral').length : killCount;
+  const kpi3Lbl = (tab === 'items' || tab === 'powers') ? 'Raro+' : 'Assassino';
 
   const origins = Array.from(new Set(rawList.map((e) => getCatalogOrigin(e, tab, powerMap)))).sort((a, b) => a.localeCompare(b, 'pt'));
   const q = catalogFilters.q.trim().toLowerCase();
@@ -1122,6 +1194,19 @@ function renderCatalogView() {
     return hay.includes(q);
   });
 
+  filtered.sort((a, b) => {
+    if (tab === 'addons') {
+      const oa = getCatalogOrigin(a, tab, powerMap);
+      const ob = getCatalogOrigin(b, tab, powerMap);
+      const cmpOrig = oa.localeCompare(ob, 'pt');
+      if (cmpOrig !== 0) return cmpOrig;
+    }
+    const ra = RARITY_ORDER[a.rarity] ?? 99;
+    const rb = RARITY_ORDER[b.rarity] ?? 99;
+    if (ra !== rb) return ra - rb;
+    return String(a.name || '').localeCompare(String(b.name || ''), 'en');
+  });
+
   const perPage = catalogFilters.perPage === 'all' ? Math.max(1, filtered.length) : Number(catalogFilters.perPage) || 30;
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   const page = Math.min(Math.max(1, catalogFilters.page || 1), totalPages);
@@ -1130,9 +1215,9 @@ function renderCatalogView() {
 
   return `
     <div class="cat-subtabs">
-      ${['items', 'addons', 'offerings'].map((k) => {
+      ${['items', 'powers', 'addons', 'offerings'].map((k) => {
         const m = CATALOG_TAB_META[k];
-        const cnt = k === 'items' ? items.length : k === 'addons' ? addons.length : offerings.length;
+        const cnt = k === 'items' ? items.length : k === 'powers' ? powers.length : k === 'addons' ? addons.length : offerings.length;
         return `
           <button class="cat-subtab ${tab === k ? 'active' : ''}" data-cat-tab="${k}" type="button">
             <span class="cat-subtab-ico">${m.ico}</span>
@@ -1157,12 +1242,12 @@ function renderCatalogView() {
             <div class="cat-kpi-lbl">Total disponível</div>
           </div>
           <div class="cat-kpi-cell">
-            <div class="cat-kpi-val">${survCount}</div>
-            <div class="cat-kpi-lbl">Sobrevivente</div>
+            <div class="cat-kpi-val">${kpi2Val}</div>
+            <div class="cat-kpi-lbl">${kpi2Lbl}</div>
           </div>
           <div class="cat-kpi-cell">
-            <div class="cat-kpi-val">${killCount}</div>
-            <div class="cat-kpi-lbl">Assassino</div>
+            <div class="cat-kpi-val">${kpi3Val}</div>
+            <div class="cat-kpi-lbl">${kpi3Lbl}</div>
           </div>
         </div>
       </div>
@@ -2224,7 +2309,7 @@ const PAGE_TITLES = {
   killers: 'Killers',
   perks: 'Perks & Santuário',
   builds: 'Builds & Randomizador',
-  catalog: 'Itens, Add-ons & Oferendas',
+  catalog: 'Explorar — Itens, Poderes, Complementos & Oferendas',
   codes: 'Códigos Ativos',
   precos: 'Calculadora AC / IS',
   compras: 'Simulador de Compras',
