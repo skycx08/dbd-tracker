@@ -1,0 +1,37 @@
+name: Atualizar Preços Steam BR
+
+on:
+  schedule:
+    # Roda todo dia às 18:15 UTC (15:15 BRT, logo após a virada diária da Steam)
+    - cron: '15 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Buscar preços atuais na Steam BR
+        run: node scripts/update_steam_prices.mjs
+
+      - name: Commit automático se houver alteração
+        run: |
+          if [ -n "$(git status --porcelain data.js)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.js
+            git commit -m "chore: atualizar preços e promoções Steam BR"
+            git push
+          else
+            echo "Sem alterações em data.js"
+          fi

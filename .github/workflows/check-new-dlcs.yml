@@ -1,0 +1,41 @@
+name: Verificar Novas DLCs na Steam
+
+on:
+  schedule:
+    # Roda toda terça-feira às 19:00 UTC (16:00 BRT)
+    - cron: '0 19 * * 2'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check-new-dlcs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Checar DLCs novas na Steam
+        run: node scripts/check_new_dlcs.mjs
+
+      - name: Abrir Issue se houver novas DLCs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('missing_dlcs_report.json', 'utf8'));
+            if (!report.missingCount) return;
+            const links = report.missing.map((id) => `- AppID ${id}: https://store.steampowered.com/app/${id}/`).join('\n');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Novas DLCs detectadas na Steam (${report.missingCount})`,
+              body: `O verificador semanal encontrou AppIDs de Dead by Daylight na Steam que ainda não estão no \`data.js\`:\n\n${links}\n\nUse o \`dbd-admin-editor.html\` localmente para adicionar e atualizar o \`data.js\`.`
+            });

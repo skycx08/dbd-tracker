@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151a">
+  <meta name="description" content="Acompanhe sua coleção de Dead by Daylight, personagens, perks, DLCs, custos em Auric Cells, Iridescent Shards e reais.">
+  <title>DBD Collection Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" data-page="inicio">
+      <span class="brand-mark">DBD</span>
+      <span>COLLECTION<br><b>TRACKER</b></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a class="nav-link active" href="#inicio" data-page="inicio" title="Visão geral">◈ <span>Visão geral</span></a>
+      <a class="nav-link" href="#survivors" data-page="survivors" title="Survivors">♙ <span>Survivors</span></a>
+      <a class="nav-link" href="#killers" data-page="killers" title="Killers">♜ <span>Killers</span></a>
+      <a class="nav-link" href="#perks" data-page="perks" title="Perks">✦ <span>Perks</span></a>
+      <a class="nav-link" href="#precos" data-page="precos" title="Preços e Calculadora">◉ <span>Preços</span></a>
+      <a class="nav-link" href="#compras" data-page="compras" title="Simulador de Compras">▣ <span>Compras</span></a>
+      <a class="nav-link" href="#dlcs" data-page="dlcs" title="Catálogo de DLCs">▤ <span>DLCs</span></a>
+      <a class="nav-link" href="#config" data-page="config" title="Configurações">⚙ <span>Configurações</span></a>
+    </nav>
+    <div class="sidebar-foot">PROJETO COMUNITÁRIO<br><span>Salvo neste navegador</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">DEAD BY DAYLIGHT</span>
+        <h1 id="page-title">Visão geral</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-button" id="lang-toggle-btn" type="button" title="Alternar idioma dos nomes">PT / EN</button>
+        <button class="ghost-button" id="export-btn" type="button">Exportar backup</button>
+      </div>
+    </header>
+
+    <section id="app" aria-live="polite">
+      <div class="loading">Carregando coleção...</div>
+    </section>
+
+    <footer>
+      DBD Collection Tracker <span>•</span> Projeto independente feito pela comunidade. Preços de referência da Steam BR — confira na loja antes de comprar.
+    </footer>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Confirmar</h2>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button class="ghost-button" id="modal-cancel" type="button">Cancelar</button>
+        <button class="ghost-button danger-btn" id="modal-confirm" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
