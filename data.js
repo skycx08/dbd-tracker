@@ -1,4 +1,4 @@
-// Gerado a partir da planilha DBD Collection Tracker (DEV 0.8)
+// Atualizado automaticamente via GitHub Actions (2026-12-10)
 const DATA = {
   "chars": [
     {
@@ -16,8 +16,8 @@ const DATA = {
         "Aumentar as Apostas",
         "Ás na Manga"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D003",
@@ -44,7 +44,7 @@ const DATA = {
         "Cura Reativa",
         "Discrição"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -70,8 +70,8 @@ const DATA = {
         "Libertação",
         "Autodidata"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D011",
@@ -98,7 +98,7 @@ const DATA = {
         "Inspiração de Bardo",
         "Visão Estática"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -123,7 +123,7 @@ const DATA = {
         "Bênção: Iluminação",
         "Prazo Final"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -148,7 +148,7 @@ const DATA = {
         "Apertando os Cintos",
         "O Fervor Humano"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -173,8 +173,8 @@ const DATA = {
         "Grito da Salvação",
         "Bênção: Inabalável"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D049"
@@ -198,7 +198,7 @@ const DATA = {
         "Pacto de Sangue",
         "Aliança Reprimida"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -225,7 +225,7 @@ const DATA = {
         "Autocura"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -248,7 +248,7 @@ const DATA = {
         "Sem Incômodos"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [
         "D006"
@@ -272,7 +272,7 @@ const DATA = {
         "Intuição de Detetive",
         "Tocaia"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -297,7 +297,7 @@ const DATA = {
         "Mudança de Planos",
         "Trabalho em Equipe: Circuito Completo"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -324,7 +324,7 @@ const DATA = {
         "Líder"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -346,7 +346,7 @@ const DATA = {
         "Nós Vemos Você",
         "Trabalho em Equipe: Voz Suave"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -372,7 +372,7 @@ const DATA = {
         "Pés Leves",
         "Estrela da Sorte"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -397,8 +397,8 @@ const DATA = {
         "Artimanha",
         "Disputa de Forças"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D021",
@@ -425,8 +425,8 @@ const DATA = {
         "Medidas Desesperadas",
         "Construído para Durar"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D020",
@@ -453,8 +453,8 @@ const DATA = {
         "Agilidade",
         "Em Alerta"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D005",
@@ -481,8 +481,8 @@ const DATA = {
         "Feito para Isso",
         "Sucateiro"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D032"
@@ -506,8 +506,8 @@ const DATA = {
         "Manifesto Residual",
         "Zeloso ao Extremo"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D028",
@@ -533,7 +533,7 @@ const DATA = {
         "Sabotador"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -555,8 +555,8 @@ const DATA = {
         "Firmeza",
         "De Cabeça"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D013",
@@ -583,8 +583,8 @@ const DATA = {
         "Cuidados",
         "Distorção"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D012",
@@ -611,7 +611,7 @@ const DATA = {
         "Ressurgimento",
         "Mina Explosiva"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -637,8 +637,8 @@ const DATA = {
         "Ação Corretiva",
         "Bênção: Exponencial"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D026",
@@ -663,8 +663,8 @@ const DATA = {
         "Janelas de Oportunidades",
         "Superação"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D010",
@@ -691,8 +691,8 @@ const DATA = {
         "Um Lugar Para Nós",
         "Cinco Passos à Frente"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D051"
@@ -716,7 +716,7 @@ const DATA = {
         "Enrijecido",
         "Especialista"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -741,7 +741,7 @@ const DATA = {
         "Granada de Luz",
         "Espírito de Recruta"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -768,7 +768,7 @@ const DATA = {
         "Adrenalina"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -790,7 +790,7 @@ const DATA = {
         "Embate Derradeiro",
         "Trabalho em Equipe: Dê o Troco"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -815,8 +815,8 @@ const DATA = {
         "Bênção: Círculo Curativo",
         "Bênção: Passo Sombrio"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D025",
@@ -844,7 +844,7 @@ const DATA = {
         "Ideia Fixa",
         "Força Interior"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -871,7 +871,7 @@ const DATA = {
         "Conhecimento Urbano"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [
         "D001"
@@ -895,7 +895,7 @@ const DATA = {
         "Parceiro de Cena",
         "Reviravolta"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -920,8 +920,8 @@ const DATA = {
         "Dever de Cuidar",
         "Resposta Rápida"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D043"
@@ -945,7 +945,7 @@ const DATA = {
         "Farmácia",
         "Vigília"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -970,7 +970,7 @@ const DATA = {
         "Reconforto",
         "Hiperfoco"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -996,8 +996,8 @@ const DATA = {
         "Trabalho em Equipe: Furtividade Coletiva",
         "Jogador Tático"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D031",
@@ -1022,7 +1022,7 @@ const DATA = {
         "Vem Me Pegar!",
         "Trabalho em Equipe: Fortalecimento"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1047,8 +1047,8 @@ const DATA = {
         "Força nas Sombras",
         "Perversidade"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D037",
@@ -1073,8 +1073,8 @@ const DATA = {
         "Interrogatório",
         "Acelerando Com Tudo"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D052"
@@ -1098,7 +1098,7 @@ const DATA = {
         "Trauma Compartilhado",
         "Fúria da Valquíria"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1124,7 +1124,7 @@ const DATA = {
         "Camaradagem",
         "Segundo Fôlego"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1150,8 +1150,8 @@ const DATA = {
         "Corte Limpo",
         "Suportar o Fardo"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D041"
@@ -1175,8 +1175,8 @@ const DATA = {
         "Trabalho em Equipe: Poder de Dois",
         "Sem Restrições"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D031",
@@ -1201,7 +1201,7 @@ const DATA = {
         "Momento de Glória",
         "Olhos de Belmont"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1226,8 +1226,8 @@ const DATA = {
         "UM-DOIS-TRÊS-QUATRO!",
         "Vida na Estrada"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D046"
@@ -1251,8 +1251,8 @@ const DATA = {
         "Sabedoria da Névoa",
         "Gambito Rápido"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D030",
@@ -1279,7 +1279,7 @@ const DATA = {
         "Inquebrável"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [
         "D004"
@@ -1303,7 +1303,7 @@ const DATA = {
         "Ligação Empática",
         "Bênção: Teoria das Trevas"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1328,8 +1328,8 @@ const DATA = {
         "Custe o Que Custar",
         "Fuga"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D017",
@@ -1357,8 +1357,8 @@ const DATA = {
         "Hit de Sucesso",
         "Autopreservação"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D022",
@@ -1385,8 +1385,8 @@ const DATA = {
         "Alarme Falso",
         "Pelo Povo"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D018",
@@ -1441,7 +1441,7 @@ const DATA = {
         "Agitação"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -1464,7 +1464,7 @@ const DATA = {
         "Nascido das Sombras"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -1487,7 +1487,7 @@ const DATA = {
         "Aprimorador"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [],
       "avail": true,
@@ -1510,7 +1510,7 @@ const DATA = {
         "Chamado da Enfermeira"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [
         "D001"
@@ -1560,8 +1560,8 @@ const DATA = {
         "Feitiço: Arruinar",
         "Feitiço: Devorar Esperança"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D003",
@@ -1588,8 +1588,8 @@ const DATA = {
         "Monitore & Abuse",
         "Sobrecarga"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D005",
@@ -1617,7 +1617,7 @@ const DATA = {
         "Feitiço: Canção de Ninar da Caçadora"
       ],
       "ac": 0,
-      "is_": 0.0,
+      "is_": 0,
       "lic": false,
       "dlcs": [
         "D006"
@@ -1641,7 +1641,7 @@ const DATA = {
         "Churrasco com Chili",
         "A Morte de Franklin"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1666,7 +1666,7 @@ const DATA = {
         "Lembre-se de Mim",
         "Guardião Sanguinário"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1691,7 +1691,7 @@ const DATA = {
         "Vigilância",
         "Faça a sua Escolha"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1716,8 +1716,8 @@ const DATA = {
         "Coulrofobia",
         "E Assim Gira o Carrossel"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D010",
@@ -1744,8 +1744,8 @@ const DATA = {
         "Feitiço: Terreno Assombrado",
         "Rancor"
       ],
-      "ac": 125.0,
-      "is_": 2250.0,
+      "ac": 125,
+      "is_": 2250,
       "lic": false,
       "dlcs": [
         "D011",
@@ -1772,8 +1772,8 @@ const DATA = {
         "Persistência Insana",
         "Dama de Ferro"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D012",
@@ -1800,8 +1800,8 @@ const DATA = {
         "Pavor Contagiante",
         "Devoção Sombria"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D013",
@@ -1828,7 +1828,7 @@ const DATA = {
         "Tremores de Terror",
         "Perseguição Furtiva"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1854,7 +1854,7 @@ const DATA = {
         "Invasor Mental",
         "Limite Cruel"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1880,8 +1880,8 @@ const DATA = {
         "Eco Sanguíneo",
         "Nêmesis"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D017",
@@ -1909,8 +1909,8 @@ const DATA = {
         "Garantia do Morto",
         "Feitiço: Retribuição"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D018",
@@ -1938,7 +1938,7 @@ const DATA = {
         "Trilha do Tormento",
         "Letalidade"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -1964,8 +1964,8 @@ const DATA = {
         "Feitiço: Graça do Sangue",
         "Feitiço: Imortal"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D020",
@@ -1992,8 +1992,8 @@ const DATA = {
         "Opressão",
         "Coup de Grâce"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D021",
@@ -2020,8 +2020,8 @@ const DATA = {
         "Feitiço: Controle da Plateia",
         "Sem Saída"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D022",
@@ -2048,7 +2048,7 @@ const DATA = {
         "Histeria",
         "Erupção"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2099,8 +2099,8 @@ const DATA = {
         "Gancho do Tormento: Ressonância da Dor",
         "Feitiço: Pentimento"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D026",
@@ -2125,7 +2125,7 @@ const DATA = {
         "Chamado do Mar",
         "Tormenta Implacável"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2150,8 +2150,8 @@ const DATA = {
         "Escuridão Revelada",
         "Toque Séptico"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D028",
@@ -2176,7 +2176,7 @@ const DATA = {
         "Percepção Refinada",
         "Terminus"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2202,8 +2202,8 @@ const DATA = {
         "Feitiço: Enfrentar a Escuridão",
         "Soberba"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D030",
@@ -2229,8 +2229,8 @@ const DATA = {
         "POF!",
         "Alavancar"
       ],
-      "ac": 250.0,
-      "is_": 4500.0,
+      "ac": 250,
+      "is_": 4500,
       "lic": false,
       "dlcs": [
         "D031",
@@ -2255,8 +2255,8 @@ const DATA = {
         "Hesitação Forçada",
         "Aprendizado de Máquina"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D032"
@@ -2280,7 +2280,7 @@ const DATA = {
         "Brutalidade Veloz",
         "Instinto Alienígena"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2330,8 +2330,8 @@ const DATA = {
         "Invalidação",
         "Imprevisto"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D037",
@@ -2356,7 +2356,7 @@ const DATA = {
         "Toque Mórbido",
         "Arrogância Sombria"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2381,7 +2381,7 @@ const DATA = {
         "Ganância Humana",
         "Domínio"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2406,8 +2406,8 @@ const DATA = {
         "Gancho do Tormento: Bússola Irregular",
         "Sem Piedade"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D041"
@@ -2431,7 +2431,7 @@ const DATA = {
         "Ligados Para Sempre",
         "Feitiço: Nada Além da Miséria"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2457,7 +2457,7 @@ const DATA = {
         "Fobia de Fantasma",
         "Descontrolado"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2483,8 +2483,8 @@ const DATA = {
         "Voraz",
         "Olho Errante"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D046"
@@ -2508,7 +2508,7 @@ const DATA = {
         "Projeto Secreto",
         "Feitiço: Mente Coletiva"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2534,7 +2534,7 @@ const DATA = {
         "Sombra Silenciosa",
         "Fúria"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2560,8 +2560,8 @@ const DATA = {
         "Feitiço: Sob Seu Controle",
         "Devastação"
       ],
-      "ac": 500.0,
-      "is_": 9000.0,
+      "ac": 500,
+      "is_": 9000,
       "lic": false,
       "dlcs": [
         "D049"
@@ -2585,7 +2585,7 @@ const DATA = {
         "Série de Assassinatos",
         "Gracinhas"
       ],
-      "ac": 500.0,
+      "ac": 500,
       "is_": null,
       "lic": true,
       "dlcs": [
@@ -2602,7 +2602,7 @@ const DATA = {
       "id": "D001",
       "name": "The Last Breath",
       "type": "Gratuito",
-      "price": 0.0,
+      "price": 0,
       "disc": null,
       "final": null,
       "avail": true,
@@ -2662,7 +2662,7 @@ const DATA = {
       "id": "D004",
       "name": "Left Behind",
       "type": "Gratuito",
-      "price": 0.0,
+      "price": 0,
       "disc": null,
       "final": null,
       "avail": true,
@@ -2701,7 +2701,7 @@ const DATA = {
       "id": "D006",
       "name": "A Lullaby for the Dark",
       "type": "Gratuito",
-      "price": 0.0,
+      "price": 0,
       "disc": null,
       "final": null,
       "avail": true,
@@ -2899,7 +2899,7 @@ const DATA = {
       "name": "Stranger Things",
       "type": "Capítulo",
       "price": 41.99,
-      "disc": 0.0,
+      "disc": 0,
       "final": 41.99,
       "avail": true,
       "chars": [
@@ -2912,7 +2912,7 @@ const DATA = {
       "url": "https://steamdb.info/app/1135280/",
       "notes": "",
       "minPrice": 41.99,
-      "maxDisc": 0.0,
+      "maxDisc": 0,
       "minDate": "2026-12-06"
     },
     {
@@ -3494,8 +3494,8 @@ const DATA = {
       "name": "Sinister Grace",
       "type": "Capítulo",
       "price": 27.99,
-      "disc": null,
-      "final": null,
+      "disc": 0.3,
+      "final": 19.59,
       "avail": true,
       "chars": [
         "S048",
@@ -3505,17 +3505,17 @@ const DATA = {
       "includes": [],
       "url": "https://steamdb.info/app/4019590/",
       "notes": "",
-      "minPrice": null,
-      "maxDisc": null,
-      "minDate": ""
+      "minPrice": 19.59,
+      "maxDisc": 0.3,
+      "minDate": "2026-12-10"
     },
     {
       "id": "D047",
       "name": "Stranger Things Chapter 2",
       "type": "Capítulo",
       "price": 41.99,
-      "disc": null,
-      "final": null,
+      "disc": 0,
+      "final": 41.99,
       "avail": true,
       "chars": [
         "S012",
@@ -3526,17 +3526,17 @@ const DATA = {
       "includes": [],
       "url": "https://steamdb.info/app/4318580/",
       "notes": "",
-      "minPrice": null,
-      "maxDisc": null,
-      "minDate": ""
+      "minPrice": 41.99,
+      "maxDisc": 0,
+      "minDate": "2026-12-10"
     },
     {
       "id": "D048",
       "name": "Jason",
       "type": "Capítulo",
       "price": 17.49,
-      "disc": null,
-      "final": null,
+      "disc": 0,
+      "final": 17.49,
       "avail": true,
       "chars": [
         "K043"
@@ -3545,17 +3545,17 @@ const DATA = {
       "includes": [],
       "url": "https://steamdb.info/app/4791830/",
       "notes": "",
-      "minPrice": null,
-      "maxDisc": null,
-      "minDate": ""
+      "minPrice": 17.49,
+      "maxDisc": 0,
+      "minDate": "2026-12-10"
     },
     {
       "id": "D049",
       "name": "Chorus of Sin",
       "type": "Capítulo",
       "price": 27.99,
-      "disc": null,
-      "final": null,
+      "disc": 0,
+      "final": 27.99,
       "avail": true,
       "chars": [
         "S007",
@@ -3565,17 +3565,17 @@ const DATA = {
       "includes": [],
       "url": "https://steamdb.info/app/5060920/",
       "notes": "",
-      "minPrice": null,
-      "maxDisc": null,
-      "minDate": ""
+      "minPrice": 27.99,
+      "maxDisc": 0,
+      "minDate": "2026-12-10"
     },
     {
       "id": "D050",
       "name": "Terrifier",
       "type": "Capítulo",
       "price": 27.99,
-      "disc": null,
-      "final": null,
+      "disc": 0,
+      "final": 27.99,
       "avail": true,
       "chars": [
         "S043",
@@ -3585,9 +3585,9 @@ const DATA = {
       "includes": [],
       "url": "https://steamdb.info/app/5510420/",
       "notes": "",
-      "minPrice": null,
-      "maxDisc": null,
-      "minDate": ""
+      "minPrice": 27.99,
+      "maxDisc": 0,
+      "minDate": "2026-12-10"
     },
     {
       "id": "D051",
@@ -3632,7 +3632,7 @@ const DATA = {
       "name": "Maddening Darkness Pack",
       "type": "Expansão",
       "price": 34.99,
-      "disc": 0.0,
+      "disc": 0,
       "final": 34.99,
       "avail": true,
       "chars": [
@@ -3650,7 +3650,7 @@ const DATA = {
       "url": "https://steamdb.info/app/2526530/",
       "notes": "",
       "minPrice": 34.99,
-      "maxDisc": 0.0,
+      "maxDisc": 0,
       "minDate": "2026-12-06"
     },
     {
@@ -4057,45 +4057,45 @@ const DATA = {
   "packs": [
     {
       "id": "AC001",
-      "ac": 500.0,
+      "ac": 500,
       "price": 17.5,
-      "bonus": 0.0
+      "bonus": 0
     },
     {
       "id": "AC002",
-      "ac": 1100.0,
-      "price": 35.0,
+      "ac": 1100,
+      "price": 35,
       "bonus": 0.1
     },
     {
       "id": "AC003",
-      "ac": 2250.0,
-      "price": 70.0,
+      "ac": 2250,
+      "price": 70,
       "bonus": 0.125
     },
     {
       "id": "AC004",
-      "ac": 4025.0,
+      "ac": 4025,
       "price": 122.5,
       "bonus": 0.15
     },
     {
       "id": "AC005",
-      "ac": 6000.0,
-      "price": 175.0,
+      "ac": 6000,
+      "price": 175,
       "bonus": 0.2
     },
     {
       "id": "AC006",
-      "ac": 12500.0,
-      "price": 350.0,
+      "ac": 12500,
+      "price": 350,
       "bonus": 0.25
     }
   ],
   "settings": {
     "ac": 0,
     "is_": 0,
-    "discAC": 0.0,
+    "discAC": 0,
     "discIS": 0.5,
     "lang": "pt",
     "hasBase": true
