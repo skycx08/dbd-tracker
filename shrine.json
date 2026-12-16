@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-09T01:56:24.670Z",
-  "start": 1796742000,
-  "end": 1797346799,
+  "updatedAt": "2026-12-16T07:23:40.308Z",
+  "start": 1797346800,
+  "end": 1797951599,
   "perks": [
     {
-      "id": "Agitation",
-      "name": "Agitation",
+      "id": "Coulrophobia",
+      "name": "Coulrophobia",
       "shards": 2000
     },
     {
-      "id": "K33P02",
-      "name": "Rapid Brutality",
+      "id": "K42P02",
+      "name": "Secret Project",
       "shards": 2000
     },
     {
-      "id": "S41P02",
-      "name": "Strength in Shadows",
+      "id": "S30P02",
+      "name": "Empathic Connection",
       "shards": 2000
     },
     {
-      "id": "S44P03",
-      "name": "Moment of Glory",
+      "id": "S33P02",
+      "name": "Reassurance",
       "shards": 2000
     }
   ]
