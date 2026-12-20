@@ -1,4 +1,4 @@
-// Atualizado automaticamente via GitHub Actions (2026-12-19)
+// Atualizado automaticamente via GitHub Actions (2026-12-20)
 const DATA = {
   "chars": [
     {
