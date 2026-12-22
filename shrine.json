@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-16T07:23:40.308Z",
-  "start": 1797346800,
-  "end": 1797951599,
+  "updatedAt": "2026-12-22T20:50:55.298Z",
+  "start": 1797951600,
+  "end": 1798556399,
   "perks": [
     {
-      "id": "Coulrophobia",
-      "name": "Coulrophobia",
+      "id": "BoilOver",
+      "name": "Boil Over",
       "shards": 2000
     },
     {
-      "id": "K42P02",
-      "name": "Secret Project",
+      "id": "HexRetribution",
+      "name": "Hex: Retribution",
       "shards": 2000
     },
     {
-      "id": "S30P02",
-      "name": "Empathic Connection",
+      "id": "K26P03",
+      "name": "Hex: Pentimento",
       "shards": 2000
     },
     {
-      "id": "S33P02",
-      "name": "Reassurance",
+      "id": "S25P03",
+      "name": "Self-Preservation",
       "shards": 2000
     }
   ]
