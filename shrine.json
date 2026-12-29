@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-22T20:50:55.298Z",
-  "start": 1797951600,
-  "end": 1798556399,
+  "updatedAt": "2026-12-29T21:49:19.747Z",
+  "start": 1798556400,
+  "end": 1799161199,
   "perks": [
     {
-      "id": "BoilOver",
-      "name": "Boil Over",
+      "id": "Distortion",
+      "name": "Distortion",
       "shards": 2000
     },
     {
-      "id": "HexRetribution",
-      "name": "Hex: Retribution",
+      "id": "K41P03",
+      "name": "Hex: Overture of Doom",
       "shards": 2000
     },
     {
-      "id": "K26P03",
-      "name": "Hex: Pentimento",
+      "id": "S48P02",
+      "name": "Last Stand",
       "shards": 2000
     },
     {
-      "id": "S25P03",
-      "name": "Self-Preservation",
+      "id": "Surge",
+      "name": "Surge",
       "shards": 2000
     }
   ]
